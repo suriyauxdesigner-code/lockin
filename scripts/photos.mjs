@@ -30,6 +30,7 @@ for (let [slug, file] of Object.entries(list)) {
     await wait(700);
   } catch (e) { bad.push(slug + ': ' + e.message); }
 }
+for (const k of Object.keys(credits)) if (!list[k] || !fs.existsSync(out + '/' + k + '.webp')) delete credits[k];
 fs.writeFileSync(cred, JSON.stringify(credits, null, 1));
 console.log(Object.keys(credits).length + ' photos', bad.join('\n'));
 fs.writeFileSync('data/photo-problems.txt', bad.join('\n'));
