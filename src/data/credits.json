@@ -1,1 +1,884 @@
-{}
+{
+ "idli": {
+  "file": "Idli_Sambar.JPG",
+  "by": "Soumya dey at English Wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG"
+ },
+ "masaladosa": {
+  "file": "Masala_Dosa_2023.jpg",
+  "by": "Yakshitha",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Masala_Dosa_2023.jpg"
+ },
+ "uttapam": {
+  "file": "Mini_Uttappam.jpg",
+  "by": "Ramesh NG",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mini_Uttappam.jpg"
+ },
+ "sambar": {
+  "file": "Pumpkin_sambar.JPG",
+  "by": "Kalaiselvi Murugesan",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_sambar.JPG"
+ },
+ "upma": {
+  "file": "A_photo_of_Upma.jpg",
+  "by": "Thamizhpparithi Maari",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"
+ },
+ "flakes": {
+  "file": "Poha.jpg",
+  "by": "Sanjay Acharya, aka Sanjay ach at en.wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Poha.jpg"
+ },
+ "pongal": {
+  "file": "Ven_pongal_with_sambar_and_chutney.jpg",
+  "by": "Shafana jasmine",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ven_pongal_with_sambar_and_chutney.jpg"
+ },
+ "vada": {
+  "file": "Medu_Vadas.JPG",
+  "by": "Mdsmds0",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Medu_Vadas.JPG"
+ },
+ "pesarattu": {
+  "file": "Pesarattu.jpg",
+  "by": "Ryallabandi at en.wikipedia",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pesarattu.jpg"
+ },
+ "chapati": {
+  "file": "2_Chapati_warm_and_ready_to_be_eaten.jpg",
+  "by": "KittyKaht from Hong Kong, Hong Kong",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2_Chapati_warm_and_ready_to_be_eaten.jpg"
+ },
+ "paratha": {
+  "file": "Triangle_paratha_(cropped).JPG",
+  "by": "Nithyasrm",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Triangle_paratha_(cropped).JPG"
+ },
+ "naan": {
+  "file": "Annapurna_Naan.jpg",
+  "by": "snowpea&bokchoi",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg"
+ },
+ "bhatura": {
+  "file": "Bhatoora.jpg",
+  "by": "Sanya1492",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bhatoora.jpg"
+ },
+ "pulao": {
+  "file": "Afghan_Palo.jpg",
+  "by": "Jost Wagner",
+  "lic": "CC BY-SA 1.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Afghan_Palo.jpg"
+ },
+ "khichdi": {
+  "file": "Dall_Khichdi.jpg",
+  "by": "Rpande",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+ },
+ "curdrice": {
+  "file": "Curd_Rice.jpg",
+  "by": "Sudharshan Shanmugasundaram",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Curd_Rice.jpg"
+ },
+ "dalmakhani": {
+  "file": "Punjabi_style_Dal_Makhani.jpg",
+  "by": "Radhikamprabhu82",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Punjabi_style_Dal_Makhani.jpg"
+ },
+ "rajma": {
+  "file": "Rajma_Masala_(32081557778).jpg",
+  "by": "Gaurav Nemade",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rajma_Masala_(32081557778).jpg"
+ },
+ "chana": {
+  "file": "Chana_masala.jpg",
+  "by": "Simon Law (sfllaw) from Montréal, QC, Canada",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg"
+ },
+ "rasam": {
+  "file": "Rasam.JPG",
+  "by": "Miansari66",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Rasam.JPG"
+ },
+ "palakpaneer": {
+  "file": "Palakpaneer_Rayagada_Odisha_0009.jpg",
+  "by": "Lopanayak",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Palakpaneer_Rayagada_Odisha_0009.jpg"
+ },
+ "matarpaneer": {
+  "file": "Matar_paneer_dish.jpg",
+  "by": "CNEcija12345",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Matar_paneer_dish.jpg"
+ },
+ "shahipaneer": {
+  "file": "Shahi_panner.jpg",
+  "by": "Om shankar singh",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Shahi_panner.jpg"
+ },
+ "paneertikka": {
+  "file": "Paneer_tikka.jpg",
+  "by": "Meghana Mohanty",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Paneer_tikka.jpg"
+ },
+ "butterchicken": {
+  "file": "Butter_Chicken_&_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+  "by": "Yuvraj Singh 97",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+ },
+ "tandoori": {
+  "file": "Chickentandoori.jpg",
+  "by": "kspoddar",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chickentandoori.jpg"
+ },
+ "chickentikka": {
+  "file": "Tandoorimumbai.jpg",
+  "by": "kspoddar",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tandoorimumbai.jpg"
+ },
+ "omelette": {
+  "file": "FoodOmelete.jpg",
+  "by": "Renee Comet (photographer)",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
+ },
+ "boiledegg": {
+  "file": "Soft-boiled-egg.jpg",
+  "by": "Amin",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Soft-boiled-egg.jpg"
+ },
+ "aloogobi": {
+  "file": "Aloo_Ghobi.jpg",
+  "by": "Sapanabehl",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aloo_Ghobi.jpg"
+ },
+ "baingan": {
+  "file": "Baigan_Bharta_from_Nagpur.JPG",
+  "by": "Dheerajk88",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Baigan_Bharta_from_Nagpur.JPG"
+ },
+ "pakora": {
+  "file": "Onion_pakora_-_a.jpg",
+  "by": "Babu iyer",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Onion_pakora_-_a.jpg"
+ },
+ "dhokla": {
+  "file": "Dhokla_on_Gujrart.jpg",
+  "by": "Samirluhar99",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dhokla_on_Gujrart.jpg"
+ },
+ "kheer": {
+  "file": "Kheer.jpg",
+  "by": "stu spivack",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kheer.jpg"
+ },
+ "raita": {
+  "file": "Cucumber-raita.jpg",
+  "by": "Sonia Goyal",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cucumber-raita.jpg"
+ },
+ "lassi": {
+  "file": "Salt_lassi.jpg",
+  "by": "Raksanand",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg"
+ },
+ "chai": {
+  "file": "Chai_In_Sakora.jpg",
+  "by": "Dadhichbittu007",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chai_In_Sakora.jpg"
+ },
+ "pavbhaji": {
+  "file": "Bambayya_Pav_bhaji.jpg",
+  "by": "Rupali Banarase",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bambayya_Pav_bhaji.jpg"
+ },
+ "kadhi": {
+  "file": "Kadhi_Pakora.jpg",
+  "by": "Ams4wiki",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kadhi_Pakora.jpg"
+ },
+ "korma": {
+  "file": "Chicken_Korma.JPG",
+  "by": "Miansari66",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Korma.JPG"
+ },
+ "fruitsalad": {
+  "file": "Fruktsallad_(Fruit_salad).jpg",
+  "by": "dnm",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"
+ },
+ "fishcurry": {
+  "file": "Ilish_fish_curry_in_Bangladesh_.jpg",
+  "by": "Ferdous",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ilish_fish_curry_in_Bangladesh_.jpg"
+ },
+ "buttermilk": {
+  "file": "Buttermilk-(right)-and-Milk-(left).jpg",
+  "by": "Ukko-wc",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Buttermilk-(right)-and-Milk-(left).jpg"
+ },
+ "chutney": {
+  "file": "Chutneykarnataka.jpg",
+  "by": "Charles Haynes",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chutneykarnataka.jpg"
+ },
+ "sabudana": {
+  "file": "Upwas_Special_Sabudana_Khichadi.jpg",
+  "by": "Sharvarism",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Upwas_Special_Sabudana_Khichadi.jpg"
+ },
+ "thepla": {
+  "file": "Thepla_main.jpg",
+  "by": "Rocky231293",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Thepla_main.jpg"
+ },
+ "salad": {
+  "file": "Salad_platter.jpg",
+  "by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 17-40mm f/4 L",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Salad_platter.jpg"
+ },
+ "apple": {
+  "file": "Pink_lady_and_cross_section.jpg",
+  "by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Pink_lady_and_cross_section.jpg"
+ },
+ "mango": {
+  "file": "Mangos_-_single_and_halved.jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+ },
+ "guava": {
+  "file": "Guava_pink_fruit.jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Guava_pink_fruit.jpg"
+ },
+ "grapes": {
+  "file": "Grapes,_Rostov-on-Don,_Russia.jpg",
+  "by": "Vyacheslav Argenberg",
+  "lic": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg"
+ },
+ "almond": {
+  "file": "Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg"
+ },
+ "walnut": {
+  "file": "Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Walnuts_-_whole_and_open_with_halved_kernel.jpg"
+ },
+ "raisin": {
+  "file": "Raisins_01.jpg",
+  "by": "Paweł Kuźniar (Jojo_1, Jojo)",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg"
+ },
+ "milk": {
+  "file": "Glass_of_Milk_(33657535532).jpg",
+  "by": "NIAID",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"
+ },
+ "tomato": {
+  "file": "Tomato_je.jpg",
+  "by": "Softeis",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+ },
+ "cauliflower": {
+  "file": "Chou-fleur_02.jpg",
+  "by": "Coyau",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chou-fleur_02.jpg"
+ },
+ "cabbage": {
+  "file": "Cabbage_and_cross_section_on_white.jpg",
+  "by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Cabbage_and_cross_section_on_white.jpg"
+ },
+ "okra": {
+  "file": "Hong_Kong_Okra_Aug_25_2012.JPG",
+  "by": "Earth100",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG"
+ },
+ "capsicum": {
+  "file": "Red_capsicum_and_cross_section.jpg",
+  "by": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Sigma 150mm f/2.8",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_capsicum_and_cross_section.jpg"
+ },
+ "pumpkin": {
+  "file": "FrenchMarketPumpkinsB.jpg",
+  "by": "Infrogmation of New Orleans",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:FrenchMarketPumpkinsB.jpg"
+ },
+ "gourd": {
+  "file": "Courge_encore_verte.jpg",
+  "by": "撮影者はカールおじさんです。",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Courge_encore_verte.jpg"
+ },
+ "lentil": {
+  "file": "3_types_of_lentil.jpg",
+  "by": "User:Justinc",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:3_types_of_lentil.jpg"
+ },
+ "mung": {
+  "file": "Mung_beans_(Vigna_radiata).jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg"
+ },
+ "chickpea": {
+  "file": "Chickpea_BNC.jpg",
+  "by": "Prathyush Thomas",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Chickpea_BNC.jpg"
+ },
+ "kidneybean": {
+  "file": "Red_Rajma_BNC.jpg",
+  "by": "Prathyush Thomas",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Rajma_BNC.jpg"
+ },
+ "urad": {
+  "file": "Black_gram.jpg",
+  "by": "Sanjay Acharya",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_gram.jpg"
+ },
+ "tofu": {
+  "file": "Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG",
+  "by": "DryPot",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Japanese_SilkyTofu_(Kinugoshi_Tofu).JPG"
+ },
+ "semolina": {
+  "file": "Sa_semolina_far.jpg",
+  "by": "Sanjay ach",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sa_semolina_far.jpg"
+ },
+ "mutton": {
+  "file": "Lamb_meat_(1).jpg",
+  "by": "I would appreciate being notified if you use my work outside Wikimedia. Do not c",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lamb_meat_(1).jpg"
+ },
+ "jaggery": {
+  "file": "Sa-indian-gud.jpg",
+  "by": "Sanjay ach",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sa-indian-gud.jpg"
+ },
+ "honey": {
+  "file": "Runny_hunny.jpg",
+  "by": "Scott Bauer, USDA ARS",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg"
+ },
+ "broccoli": {
+  "file": "Broccoli_and_cross_section_edit.jpg",
+  "by": "Fir0002",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Broccoli_and_cross_section_edit.jpg"
+ },
+ "poori": {
+  "file": "Fluffy_Poori_(cropped).JPG",
+  "by": "Vidyascooking",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fluffy_Poori_(cropped).JPG"
+ },
+ "samosa": {
+  "file": "Samosas,_snack_food_at_Wikipedia's_16th_Birthday_celebration_in_Chittagong_(01).jpg",
+  "by": "Moheen Reeyad",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Samosas,_snack_food_at_Wikipedia%27s_16th_Birthday_celebration_in_Chittagong_(01).jpg"
+ },
+ "vadapav": {
+  "file": "Vada_Pav-Indian_street_food.JPG",
+  "by": "Rutvi Mistry",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vada_Pav-Indian_street_food.JPG"
+ },
+ "pasta": {
+  "file": "(Pasta)_by_David_Adam_Kess_(pic.2).jpg",
+  "by": "David Adam Kess",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:(Pasta)_by_David_Adam_Kess_(pic.2).jpg"
+ },
+ "pizza": {
+  "file": "Pizza-3007395.jpg",
+  "by": "igorovsyannykov",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg"
+ },
+ "gulabjamun": {
+  "file": "Gulab-jamun-wallpaper-1.jpg",
+  "by": "Sapra5379",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg"
+ },
+ "sweetpotato": {
+  "file": "Ipomoea_batatas_006.JPG",
+  "by": "Llez",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
+ },
+ "puttu": {
+  "file": "Puttu_(Rice_Flour_steamed_cake).jpg",
+  "by": "Mathew Jibin",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Puttu_(Rice_Flour_steamed_cake).jpg"
+ },
+ "appam": {
+  "file": "Appam_-_அப்பம்.jpg",
+  "by": "VinPrasad",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Appam_-_%E0%AE%85%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%AE%E0%AF%8D.jpg"
+ },
+ "avial": {
+  "file": "Ayiyal.jpg",
+  "by": "Samphotography",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ayiyal.jpg"
+ },
+ "soymilk": {
+  "file": "004-soymilk.jpg",
+  "by": "Kjokkenutstyr",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:004-soymilk.jpg"
+ },
+ "yogurt": {
+  "file": "Joghurt.jpg",
+  "by": "No machine-readable author provided. Rainer Zenz assumed (based on copyright cla",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Joghurt.jpg"
+ },
+ "muttoncurry": {
+  "file": "Mutton curry (1).jpg",
+  "by": "Dolon Prova",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mutton_curry_(1).jpg"
+ },
+ "lemonrice": {
+  "file": "Picture of Lemon rice dish.JPG",
+  "by": "Nithyasrm",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Picture_of_Lemon_rice_dish.JPG"
+ },
+ "dosa": {
+  "file": "Plain Dosa with Peanut Chutney.jpg",
+  "by": "Rakesh Origanti",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Plain_Dosa_with_Peanut_Chutney.jpg"
+ },
+ "paneerbhurji": {
+  "file": "Paneer ji bhurji.jpg",
+  "by": "Ammasai24",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Paneer_ji_bhurji.jpg"
+ },
+ "eggcurry": {
+  "file": "Chicken & Egg Curry Rice (4).jpg",
+  "by": "SnapMeUp",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_%26_Egg_Curry_Rice_(4).jpg"
+ },
+ "eggbhurji": {
+  "file": "Egg-bhurji.jpg",
+  "by": "Essh2981",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Egg-bhurji.jpg"
+ },
+ "chickencurry": {
+  "file": "Chicken Gravy \"Jhol\".jpg",
+  "by": "Shukanto Das",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Gravy_%22Jhol%22.jpg"
+ },
+ "bhindi": {
+  "file": "Masala Bhindi in my Lunch.jpg",
+  "by": "Bharti.anand",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Masala_Bhindi_in_my_Lunch.jpg"
+ },
+ "sprouts": {
+  "file": "Sprouted Moong Salad.JPG",
+  "by": "Abhijit Patil",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sprouted_Moong_Salad.JPG"
+ },
+ "fishfry": {
+  "file": "Silver Fish Fry(Boljenjer fish fry).jpg",
+  "by": "Yakshitha",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_Fish_Fry(Boljenjer_fish_fry).jpg"
+ },
+ "grilledchicken": {
+  "file": "Pesto Chicken and Grilled Zucchini.jpg",
+  "by": "Infrogmation of New Orleans",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pesto_Chicken_and_Grilled_Zucchini.jpg"
+ },
+ "halwa": {
+  "file": "Suji Atta Mix Halwa.JPG",
+  "by": "Sonali Nath",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Suji_Atta_Mix_Halwa.JPG"
+ },
+ "papaya": {
+  "file": "Papaya cut half.jpg",
+  "by": "Maksym Kozlenko",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Papaya_cut_half.jpg"
+ },
+ "sandwich": {
+  "file": "Vegetable Sandwich 2.jpg",
+  "by": "Ganesh Mohan T",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Vegetable_Sandwich_2.jpg"
+ },
+ "banana": {
+  "file": "Banana-Single.jpg",
+  "by": "Evan-Amos",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Banana-Single.jpg"
+ },
+ "orange": {
+  "file": "Orange fruit sliced.jpg",
+  "by": "Paolo Neo",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Orange_fruit_sliced.jpg"
+ },
+ "rice": {
+  "file": "A bowl of rice.jpg",
+  "by": "Douglas Perkins",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_bowl_of_rice.jpg"
+ },
+ "pomegranate": {
+  "file": "Pomegranate (opened).jpg",
+  "by": "Ivar Leidus",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pomegranate_(opened).jpg"
+ },
+ "watermelon": {
+  "file": "Watermelon slice, May 2024.jpg",
+  "by": "Ralff Nestor Nacor",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Watermelon_slice,_May_2024.jpg"
+ },
+ "peanut": {
+  "file": "Roasted Peanuts with shell.jpg",
+  "by": "Sanjay Acharya",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Roasted_Peanuts_with_shell.jpg"
+ },
+ "cashew": {
+  "file": "CASHEW NUTS.jpg",
+  "by": "Ranjithkumar Murugesan",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:CASHEW_NUTS.jpg"
+ },
+ "dates": {
+  "file": "DriedDates.JPG",
+  "by": "Vicki Nunn",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:DriedDates.JPG"
+ },
+ "oil": {
+  "file": "Bottle 1 liter Sunflower refined oil.jpg",
+  "by": "Exgsp Gmbh LLC BOTTLE 1 liter Sunflower refined oil",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bottle_1_liter_Sunflower_refined_oil.jpg"
+ },
+ "butter": {
+  "file": "2019-11-28 14 27 10 A stick of butter laid out for Thanksgiving Dinner in the Parkway Village section of Ewing Township, Mercer County, New Jersey.jpg",
+  "by": "Famartin",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2019-11-28_14_27_10_A_stick_of_butter_laid_out_for_Thanksgiving_Dinner_in_the_Parkway_Village_section_of_Ewing_Township,_Mercer_County,_New_Jersey.jpg"
+ },
+ "carrot": {
+  "file": "Fresh carrots and cucumbers 01.jpg",
+  "by": "Muktee1494",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fresh_carrots_and_cucumbers_01.jpg"
+ },
+ "spinach": {
+  "file": "Spinach leaves.jpg",
+  "by": "Nillerdk",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Spinach_leaves.jpg"
+ },
+ "beans": {
+  "file": "Macro of Fresh Green Beans Buncis.jpg",
+  "by": "Undeka 11",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Macro_of_Fresh_Green_Beans_Buncis.jpg"
+ },
+ "peas": {
+  "file": "Green peas batch.jpg",
+  "by": "Fd52",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_peas_batch.jpg"
+ },
+ "brinjal": {
+  "file": "Solanum melongena 24 08 2012 (1).JPG",
+  "by": "Joydeep",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG"
+ },
+ "cucumber": {
+  "file": "Cucumber Slices (Alabama Extension).jpg",
+  "by": "Alabama Extension",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cucumber_Slices_(Alabama_Extension).jpg"
+ },
+ "beetroot": {
+  "file": "Uncommon beetroot colours.jpg",
+  "by": "Beet man",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Uncommon_beetroot_colours.jpg"
+ },
+ "garlic": {
+  "file": "Single clove garlic.jpg",
+  "by": "Dmitry Makarov (Dmit)",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Single_clove_garlic.jpg"
+ },
+ "chilli": {
+  "file": "Bhiwapur Chilli - Green Unripened.jpg",
+  "by": "Dr. Narayan Chindhuji Lambat",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bhiwapur_Chilli_-_Green_Unripened.jpg"
+ },
+ "coriander": {
+  "file": "Bunches of coriander leaves.jpg",
+  "by": "Kpsudeep",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bunches_of_coriander_leaves.jpg"
+ },
+ "ginger": {
+  "file": "Ginger (29114).jpg",
+  "by": "SarKaLay စာကလေး",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ginger_(29114).jpg"
+ },
+ "dal": {
+  "file": "Toor dal rasam.JPG",
+  "by": "Chrystledsouza",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toor_dal_rasam.JPG"
+ },
+ "moongdal": {
+  "file": "Moong Dal.jpg",
+  "by": "Sudeshna Banerjee",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moong_Dal.jpg"
+ },
+ "jowar": {
+  "file": "Sorghum bicolor Moderne MHNT.BOT.2015.34.152.jpg",
+  "by": "Roger Culos",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sorghum_bicolor_Moderne_MHNT.BOT.2015.34.152.jpg"
+ },
+ "flour": {
+  "file": "All-Purpose Flour (4107895947).jpg",
+  "by": "Veganbaking.net from USA",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:All-Purpose_Flour_(4107895947).jpg"
+ },
+ "oats": {
+  "file": "Rolled oats 2.jpg",
+  "by": "Yonygg",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rolled_oats_2.jpg"
+ },
+ "ragi": {
+  "file": "Ragi (Eleusine coracana) BNC.jpg",
+  "by": "Prathyush Thomas",
+  "lic": "GFDL 1.2",
+  "url": "https://commons.wikimedia.org/wiki/File:Ragi_(Eleusine_coracana)_BNC.jpg"
+ },
+ "millet": {
+  "file": "Setaria italica-2-yercaud-salem-India.JPG",
+  "by": "Yercaud-elango",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Setaria_italica-2-yercaud-salem-India.JPG"
+ },
+ "chicken": {
+  "file": "Raw chicken slices.jpg",
+  "by": "kakyusei",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_slices.jpg"
+ },
+ "fish": {
+  "file": "Zander fillet.png",
+  "by": "Tiia Monto",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Zander_fillet.png"
+ },
+ "prawn": {
+  "file": "Frozen raw shrimps.jpg",
+  "by": "Fumikas Sagisavas",
+  "lic": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Frozen_raw_shrimps.jpg"
+ },
+ "coconut": {
+  "file": "A coconut, broken in half.jpg",
+  "by": "Slyronit",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_coconut,_broken_in_half.jpg"
+ },
+ "sugar": {
+  "file": "Bowl of white sugar without background.jpg",
+  "by": "Douglas P Perkins",
+  "lic": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bowl_of_white_sugar_without_background.jpg"
+ },
+ "egg": {
+  "file": "Brown Eggs from Taiwan (1).jpg",
+  "by": "Ralff Nestor Nacor",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brown_Eggs_from_Taiwan_(1).jpg"
+ },
+ "corn": {
+  "file": "Liat Portal for Foodie Disorder - Cooked Corn on the Cob.jpg",
+  "by": "HaJunkiyada",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Cooked_Corn_on_the_Cob.jpg"
+ },
+ "mushroom": {
+  "file": "ChampignonMushroom.jpg",
+  "by": "chris_73",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:ChampignonMushroom.jpg"
+ },
+ "bread": {
+  "file": "Fresh made bread 06.jpg",
+  "by": "FranHogan",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fresh_made_bread_06.jpg"
+ },
+ "brownbread": {
+  "file": "Brown bread (20499808143).jpg",
+  "by": "Jeremy Segrott from Cardiff, Wales, UK",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brown_bread_(20499808143).jpg"
+ },
+ "cheese": {
+  "file": "White cheddar cheese sliced CNE.jpg",
+  "by": "CNEcija12345",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:White_cheddar_cheese_sliced_CNE.jpg"
+ },
+ "makhana": {
+  "file": "Roasted Makhana (Foxnut).jpg",
+  "by": "Salil Kumar Mukherjee",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Roasted_Makhana_(Foxnut).jpg"
+ },
+ "drumstick": {
+  "file": "Moringa oleifera drumstick pods.JPG",
+  "by": "Erector",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Moringa_oleifera_drumstick_pods.JPG"
+ },
+ "soya": {
+  "file": "Textured vegetable protein.jpg",
+  "by": "No machine-readable author provided. Polyparadigm~commonswiki assumed (based on ",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Textured_vegetable_protein.jpg"
+ },
+ "coffee": {
+  "file": "Piccolo at filter coffee at Wood St Coffee, Walthamstow.jpg",
+  "by": "Bex Walton",
+  "lic": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Piccolo_at_filter_coffee_at_Wood_St_Coffee,_Walthamstow.jpg"
+ },
+ "noodles": {
+  "file": "Soba noodles with vegetables, Brisbane.jpg",
+  "by": "Kgbo",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Soba_noodles_with_vegetables,_Brisbane.jpg"
+ },
+ "onion": {
+  "file": "Red Onion on White.JPG",
+  "by": "Colin",
+  "lic": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG"
+ },
+ "paneer": {
+  "file": "Homemade Paneer cottage cheese cut into cubes.JPG",
+  "by": "Nithyasrm",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Homemade_Paneer_cottage_cheese_cut_into_cubes.JPG"
+ },
+ "potato": {
+  "file": "Patates.jpg",
+  "by": "Scott Bauer, USDA ARS",
+  "lic": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
+ },
+ "biryani": {
+  "file": "Chicken Biryani, Karahi Chicken & Chicken Keema plate.jpg",
+  "by": "Jason Lam",
+  "lic": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chicken_Biryani,_Karahi_Chicken_%26_Chicken_Keema_plate.jpg"
+ }
+}
