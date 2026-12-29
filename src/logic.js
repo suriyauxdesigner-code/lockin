@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { all, one, put, iso, at, shift, keep, kept, newId } from './store.js';
 import { exercise, groups, isTimed, isBody, jump, GROUPS } from './data/guides.js';
-import { template } from './data/templates.js';
+import { LB, targetsFor } from './body.js';
 import { add } from './data/foods.js';
 
 export const sel = signal(iso()); // the day being looked at
@@ -19,21 +19,21 @@ export const ago = (s) => { const n = Math.round((at(iso()) - at(s)) / 864e5); r
 export const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 export const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
-// Starting targets: Mifflin-St Jeor resting energy, times activity, adjusted for the goal.
-export function suggest({ goal, sex, age, height, weight, days }) {
-  const rest = 10 * weight + 6.25 * height - 5 * age + (sex === 'm' ? 5 : -161), use = rest * (days >= 5 ? 1.6 : days >= 3 ? 1.5 : 1.4);
-  let k = use + ({ muscle: 250, lose: -400, strong: 100, active: 0 }[goal] || 0);
-  if (age < 18) k = Math.max(k, use);
-  k = Math.round(Math.max(k, rest, sex === 'm' ? 1500 : 1200) / 50) * 50;
-  const p = Math.round((weight * ({ muscle: 1.8, lose: 1.8, strong: 1.7, active: 1.4 }[goal] || 1.6)) / 5) * 5, f = Math.round((k * 0.27) / 9 / 5) * 5;
-  return { kcal: k, p, f, c: Math.max(50, Math.round((k - p * 4 - f * 9) / 4 / 5) * 5), water: Math.round((weight * 35) / 250) * 250 };
-}
+export const isLb = () => (me().units || {}).w === 'lb';
+export const wUnit = () => (isLb() ? 'lb' : 'kg');
+export const wNum = (kg) => Math.round(kg * (isLb() ? LB : 1) * 10) / 10;
+// Everything the target formula needs, from the profile and the latest weight.
+export const bodyNow = () => { const m = me(), w = weights(), l = w[w.length - 1], left = m.goalDate ? Math.max(1, Math.round((at(m.goalDate) - at(iso())) / 6048e5)) : m.weeks; return { goals: m.goals, sex: m.sex, age: m.age, height: m.height, weight: l ? l.data.kg : 65, goalKg: m.goalKg, weeks: left, activity: m.activity, days: plan() ? plan().week.length : 3 }; };
+export const aim = () => targetsFor(bodyNow());
+export const refresh = () => { const m = me(); if (m.manual || !m.height || !m.goals) return 0; const t = aim(), was = targets().kcal; setMe({ targets: { kcal: t.kcal, p: t.p, c: t.c, f: t.f, water: t.water } }); return t.kcal - was; };
 
 // Workouts
 export const workouts = () => all('workout').sort((a, b) => (a.data.start < b.data.start ? 1 : -1));
-export const plan = () => { const p = me().plan; if (!p) return null; const t = template(p.tpl); return t ? { ...p, t } : null; };
-export const planDone = (p = plan()) => (p ? workouts().filter((w) => w.data.tpl === p.tpl && w.data.run === p.run).length : 0);
-export function nextUp() { const p = plan(); if (!p) return null; const k = planDone(p) % p.t.days.length; return { ...p.t.days[k], tpl: p.tpl, run: p.run, di: k }; }
+export const plan = () => { const p = me().plan; return p && p.days ? { ...p, week: p.days.map((d) => d.wd), t: { id: p.tpl, n: p.n, weeks: p.weeks, days: p.days } } : null; };
+const pos = (d) => (d + 6) % 7;
+// Each workout belongs to a weekday. This finds today's, or the next one coming up.
+export function nextUp() { const p = plan(); if (!p || !p.days.length) return null; const t = at(iso()).getDay(); for (let i = 0; i < 8; i++) { const wd = (t + i) % 7, d = p.days.find((x) => x.wd === wd); if (d && !(i === 0 && trained(iso()))) return { ...d, tpl: p.tpl, run: p.run, di: wd, on: shift(iso(), i) }; } return null; }
+export const setDay = (wd, w) => { const p = me().plan, days = p.days.filter((d) => d.wd !== wd); if (w) days.push({ ...w, wd }); setMe({ plan: { ...p, days: days.sort((a, b) => pos(a.wd) - pos(b.wd)) } }); };
 export const isTrainDay = (s) => { const p = plan(); return !!p && s >= p.start && p.week.includes(at(s).getDay()); };
 export const weekNo = () => { const p = plan(); return p ? Math.min(p.t.weeks, Math.floor((at(iso()) - at(p.start)) / 6048e5) + 1) : 0; };
 export const trained = (s) => all('workout').some((w) => w.date === s);

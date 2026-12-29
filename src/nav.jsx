@@ -12,7 +12,7 @@ const depth = () => (history.state && history.state.d) || 0;
 const drop = (ids) => { layers.value = layers.value.map((l) => (ids.includes(l.id) ? { ...l, out: true } : l)); setTimeout(() => { layers.value = layers.value.filter((l) => !ids.includes(l.id)); }, calm() ? 0 : 380); };
 const open = (sheet, name, props) => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); layers.value = [...layers.value, { id: ++n, name, props: props || {}, sheet }]; };
 export const go = (name, props) => { open(false, name, props); history.pushState({ d: depth() + 1 }, ''); };
-export const sheet = (name, props) => { buzz(6); open(true, name, props); history.pushState({ d: depth() + 1 }, ''); };
+export const sheet = (name, props) => { buzz(6); toastMsg.value = null; open(true, name, props); history.pushState({ d: depth() + 1 }, ''); };
 export const back = () => { if (live().length) history.back(); };
 // Replaces the top layer, so "back" skips it.
 export const swap = (name, props, asSheet) => { const top = live().pop(); open(!!asSheet, name, props); if (top) drop([top.id]); else history.pushState({ d: depth() + 1 }, ''); };

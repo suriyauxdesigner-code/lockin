@@ -9,6 +9,7 @@ import { pipeline } from 'node:stream/promises';
 import sharp from 'sharp';
 import * as tar from 'tar';
 import XLSX from 'xlsx';
+import { TABLE } from '../src/data/ingredients.js';
 
 const need = createRequire(import.meta.url);
 const REP = '15c0273dafab3c84e13dd879d48668c3ad950c68', INDB = 'fbdb62bec519c6e2468582a799fb47e194b42558';
@@ -57,12 +58,38 @@ let at = 0; await Promise.all(Array.from({ length: 8 }, async () => { while (at 
 fs.writeFileSync(gen + '/exercises.json', JSON.stringify(ex));
 
 const indb = await repo('lindsayjaacks/Indian-Nutrient-Databank-INDB-', INDB, 'indb');
-const wb = XLSX.read(fs.readFileSync(path.join(indb, 'INDB.xlsx'))), rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-const r1 = (x) => Math.round((+x || 0) * 10) / 10;
-const dishes = rows.filter((r) => r.unit_serving_energy_kcal > 0).map((r) => {
-  const full = String(r.food_name).trim(), m = full.match(/^(.*?)\s*\((.+)\)\s*$/);
-  return [r.food_code, m ? m[1] : full, m ? m[2] : '', String(r.servings_unit || 'serving').trim(), Math.round(r.unit_serving_energy_kcal), r1(r.unit_serving_protein_g), r1(r.unit_serving_carb_g), r1(r.unit_serving_fat_g), r1(r.unit_serving_fibre_g), r1(r.unit_serving_iron_mg), Math.round(r.unit_serving_calcium_mg || 0), r1(r.unit_serving_vitc_mg)];
-});
+const sheet = (f) => { const w = XLSX.read(fs.readFileSync(path.join(indb, f))); return XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]]); };
+const byCode = {}, cupG = {}; for (const l of TABLE) { const [k, codes, , , , units] = l.split('|'); for (const c of codes.split(',')) if (c) byCode[c] = k; cupG[k] = +(units.match(/cup:([\d.]+)/) || [])[1] || 0; }
+const r1 = (x) => Math.round((+x || 0) * 10) / 10, WATER = 'K505', fats = ['oil', 'ghee', 'butter', 'mustardoil', 'oliveoil', 'coconutoil', 'sesameoil', 'margarine'];
+// Household measures to grams, following the databank's own rules but with real cup weights.
+const TSP = { A: 2.5, M: 5, V: 2, T: 4.5, X: 6, W: 6, I: 4, L: 5, K: 5, E: 5, C: 0.5 }, TBSP = { D: 7, G: 7, H: 7, B: 12, U: 7, F: 40, A: 8, T: 13.5, X: 18, W: 18, I: 12, Z: 15, L: 15, C: 5, K: 15, E: 15, V: 8 };
+const grams = (r, key) => { const q = +r.amount || 0, c = String(r.food_code || '')[0]; switch (r.unit) { case 'g': case 'ml': return q; case 'tsp': return q * (TSP[c] || 2); case 'tbsp': return q * (TBSP[c] || 10); case 'C': return q * (r.food_code === WATER ? 240 : cupG[key] || 200); case 'sprig': return q * 2; case 'nos': return q * 30; case 'drops': return q * 0.05; case 'pinch': return q * 0.3; default: return q; } };
+const GRAIN = ['rice', 'wholewheat', 'millet', 'quinoa', 'semiya', 'rava', 'couscous', 'poha'], PULSE = ['toor', 'moongdal', 'greenmoong', 'masoor', 'urad', 'uradwhole', 'chanadal', 'chickpea', 'rajma', 'blackchana', 'cowpea', 'moth', 'horsegram', 'soybean', 'soyachunks', 'drypeas'];
+const PIECE = /^(triangle|toasted triangle|egg|omelette|pancake|chapati|parantha|poori|naan|bhatura|idli|dosa|uttapam|kaathi roll|roti|capsicum|brinjal|tomato|kofta|gushtaba|chop|kabab|piece|chicken|large piece|fillet|vada|gunjia|kulfi|large slice|burfi|ladoo|slice|gulab jamun|malqura|tukra|bonda|samosa|kachori|cutlet|toast|burger|spring roll|tart|puff|éclair|patty|swiss roll|pastry|finger|cookie|cookies|biscuit|muthia|tikki|cheela|appam|chops|kebab|joint|fish|roll|potato|nest|stuffed tomato|meringue|pakora|dhokla|sandwich|ribbon|square|hot dog bun|gingerman|small|shell|straw|bun|swan|aigrette|horn|candy|chicken breast|cauliflower steak|khakhra|pesarattu|thepla|puttu|mulik\/fritter|bread roll)$/;
+const FRIED = /poori|bhatura|pakora|pakoda|samosa|vada|kachori|mathri|namak para|papdi|\bsev\b|murukku|bonda|cutlet|chips|fritter|kofta|gulab|gunjia|ghujia|mal ?pua|spring roll|crispy|fried (fish|chicken)|fish finger|tali|cheese ball|manchurian|65|jackfruit fritters|shahi tukre|scotch egg|nest|aigrette|tikki|chilli paneer|chilli chicken|orly|dahi bhalla/i;
+const DRINK = /^(tea cup|tall glass|glass|juice glass|tall stemmed glass|half-pints)$/, SOUPS = /soup|rasam|stock|consomme|shoraba/i, RAW = /salad|raita|sandwich|chutney|dip|dressing|premix|salaad|pickle|achaar|coleslaw/i, SWEET = /kheer|halwa|custard|pudding|souffle|mousse|ice cream|phirni|payasam|shrikhand|rabri|cream|porridge|kesari|whip|trifle|daliya/i;
+const recipes = {}; for (const r of sheet('recipes.xlsx')) (recipes[r.recipe_code] = recipes[r.recipe_code] || []).push(r);
+const unknown = new Set(), size = Object.fromEntries(sheet('recipes_servingsize.xlsx').map((r) => [r.recipe_code, r]));
+const dishes = sheet('INDB.xlsx').map((d) => {
+  const full = String(d.food_name).trim(), m = full.match(/^(.*?)\s*\((.+)\)\s*$/), sz = size[d.food_code] || {}, unit = String(sz.servings_unit || 'serving').trim().replace(/^undefined$/, 'serving'), n = (+sz.no_of_servings || 1) * (+sz.size_of_servings || 1);
+  const sum = {}; let water = 0; for (const r of recipes[d.food_code] || []) { const code = String(r.food_code || '').trim(), k = byCode[code], g = grams(r, k); if (code === WATER) { water += g; continue; } if (!k) { if (code && g > 5) unknown.add(code + ' ' + r.food_name); continue; } if (k === 'starch' || g < 0.05) continue; sum[k] = (sum[k] || 0) + g; }
+  const fat = fats.reduce((a, k) => a + (sum[k] || 0), 0), rest = Object.entries(sum).reduce((a, [k, g]) => a + (fats.includes(k) ? 0 : g), 0);
+  // Deep frying: the databank lists the whole pan of oil. Food takes up roughly an eighth of its weight.
+  const pan = fats.find((k) => (sum[k] || 0) >= 90 && (FRIED.test(full) || sum[k] > rest * 0.7) && !/mayonnaise|dressing|icing|pastry|cake|biscuit|cookie/i.test(full)); if (pan) sum[pan] = Math.min(sum[pan], (fat - sum[pan] > rest * 0.12 ? 0.08 : 0.125) * rest);
+  // A home cook's upper limit elsewhere, so oil left in the pan is not counted as eaten.
+  const cap = /halwa|burfi|ladoo|pastry|cake|biscuit|cookie|icing|mayonnaise|dressing|pie|tart|puff|chikki|butter|cream|bun|souffle|sauce|baghar|shortbread|straws|horns|melting|pickle|chutney/i.test(full) ? 0.6 : 0.16 * (1 + (0.3 * water) / (rest || 1)), now = fats.reduce((a, k) => a + (sum[k] || 0), 0); if (now > rest * cap && rest) for (const k of fats) if (sum[k]) sum[k] *= (rest * cap) / now;
+  const solids = Object.values(sum).reduce((a, g) => a + g, 0), grain = GRAIN.reduce((a, k) => a + (sum[k] || 0), 0), pulse = PULSE.reduce((a, k) => a + (sum[k] || 0), 0), pasta = (sum.pastadry || 0) + (sum.noodledry || 0);
+  let form, W; if (DRINK.test(unit) || /squash|sharbat|kanji/i.test(full)) { form = 'd'; W = solids + water; } else if (SOUPS.test(full)) { form = 's'; W = (solids + water) * 0.88; } else if (PIECE.test(unit)) { form = 'p'; W = solids * 0.9 + water * 0.35; if (grain + pulse > solids * 0.4) W = Math.max(W, solids + (grain + pulse) * 0.7); }
+  else if (/chutney|pickle|achaar|sauce|dip|jam|jelly|murabba|marmalade|preserve|masala$|powder|baghar|icing|dressing|mayonnaise|frosting|ketchup|puree|blend/i.test(full) && !/fish|chicken|mutton|in tomato|noodle|cake|fried|curry/i.test(full)) { form = 'c'; W = solids * (/pickle|jam|jelly|sauce/i.test(full) ? 0.85 : 1) + water * 0.6; }
+  else if (RAW.test(full)) { form = 'b'; W = solids + water * 0.5; } else if (SWEET.test(full)) { form = 'h'; W = Math.max(solids * 0.85 + water * 0.7, solids + grain * 1.5 - (sum.wholemilk || 0) * 0.35); }
+  else if (grain > solids * 0.22 || pasta > solids * 0.15) { form = 'r'; W = Math.min(Math.max((solids + water) * 0.92, solids + grain * 1.7 + pasta * 1.3), solids + grain * 4 + pulse * 2 + pasta * 1.6); } else if (pulse > solids * 0.2) { form = 'g'; W = Math.min(Math.max(solids + water * 0.75, solids + pulse * 1.5), solids + pulse * 5); }
+  else if (water > solids * 0.2 || /curry|gravy|korma|kofta|stew|yakhni/i.test(full)) { form = 'g'; W = Math.max(solids * 0.88 + water * 0.6, solids * 0.95); } else { form = 'v'; W = solids * 0.82 + water * 0.3; }
+  if (!solids) return null; let g = W / n; if (unit === 'serving' && form === 'c') return [d.food_code, m ? m[1] : full, m ? m[2] : '', form, 'tbsp', 15, Math.round(W), Object.entries(sum).map(([k, x]) => [k, r1(x)])];
+  if (/squash/i.test(full)) return [d.food_code, m ? m[1] : full, (m ? m[2] : '') + ' concentrate', 'd', 'tbsp', 15, Math.round(W), Object.entries(sum).map(([k, x]) => [k, r1(x)])];
+  if (unit === 'serving' && g > 450) g = form === 'd' || form === 's' ? 240 : 200;
+  return [d.food_code, (m ? m[1] : full).trim(), m ? m[2] : '', form, unit, Math.max(1, Math.round(g)), Math.round(W), Object.entries(sum).sort((a, b) => b[1] - a[1]).map(([k, x]) => [k, r1(x)])];
+}).filter(Boolean).filter((d) => !/^(Glace icing|Royal icing|American frosting|Gum icing|Garam masala|Chat masala|White sauce|Brown sauce|Short crust|Choux pastry|Flaky pastry|Sponge cake|Cumin seeds baghar|Mustard seeds baghar|Onion tomato baghar|Lemon curd filling|Jam filling|Butter icing|Chocolate glace|Chocolate butter icing|Gravy for|Vegetable mix|Cereal|Pulse mix|Shishu|Sajina|Pearl millet infant|Tartare|Bread sauce|Low calorie|Channa murmura premix|Cracked wheat and green gram dal premix|Kashmiri masala|Rasam powder|Sambar powder|Bengal 5)/.test(d[1]));
+if (unknown.size) console.log('no nutrition for: ' + [...unknown].join('; '));
 fs.writeFileSync(gen + '/dishes.json', JSON.stringify(dishes));
 
 const root = path.dirname(need.resolve('react-native-body-highlighter/package.json'));

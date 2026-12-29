@@ -31,13 +31,22 @@ export const Stepper = ({ v, set, step = 1, min = 0, max = 9999, unit }) => {
   return <div class="step">{b(-step, 'minus', 'Less')}<label><input inputMode="decimal" aria-label={unit || 'Amount'} value={txt == null ? v : txt} style={{ width: String(txt == null ? v : txt).length + 0.6 + 'ch' }} onFocus={(e) => { setTxt(''); e.currentTarget.placeholder = v; }} onInput={(e) => { setTxt(e.currentTarget.value); if (e.currentTarget.value !== '') set(Math.min(max, Math.max(min, num(e.currentTarget.value)))); }} onBlur={() => setTxt(null)} />{unit && <small>{unit}</small>}</label>{b(step, 'add', 'More')}</div>;
 };
 // Scroll wheel for numbers.
-export function Wheel({ v, set, min, max, step, unit, dp = 0 }) {
+export function Wheel({ v, set, min, max, step, unit, dp = 0, tall }) {
+  const pad_ = tall ? 2 : 1;
   const el = useRef(), last = useRef(), H_ = 72, count = Math.round((max - min) / step) + 1, idx = (x) => Math.round((x - min) / step);
   const [mid, setMid] = useState(idx(v)), snaps = useMemo(() => Array.from({ length: count }, (_, k) => <s key={k} />), [count]);
   useEffect(() => { el.current.scrollTop = idx(v) * H_; last.current = idx(v); }, []);
+  useEffect(() => { const i = idx(v); if (last.current != null && i !== last.current && Math.abs(el.current.scrollTop - last.current * H_) < 3) el.current.scrollTo({ top: i * H_, behavior: calm() ? 'auto' : 'smooth' }); }, [v]);
   const scroll = () => { const i = Math.min(count - 1, Math.max(0, Math.round(el.current.scrollTop / H_))); if (i !== last.current) { last.current = i; buzz(3); setMid(i); set(Math.round((min + i * step) * 100) / 100); } };
-  const from = Math.max(0, mid - 8), to = Math.min(count, mid + 9), rows = []; for (let i = from; i < to; i++) rows.push(<div key={i} class={i === mid ? 'on' : ''} style={{ top: (i + 1) * H_ + 'px' }}>{(min + i * step).toFixed(dp)}</div>);
-  return <div class="wheelbox"><div class="wheel" ref={el} onScroll={scroll} tabIndex={0} role="slider" aria-label={unit} aria-valuenow={v} aria-valuemin={min} aria-valuemax={max} onKeyDown={(e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); el.current.scrollTo({ top: (mid + d) * H_ }); } }}><div style={{ height: (count + 2) * H_ + 'px', position: 'relative' }}><div class="snaps">{snaps}</div>{rows}</div></div><em>{unit}</em></div>;
+  const from = Math.max(0, mid - 8), to = Math.min(count, mid + 9), rows = []; for (let i = from; i < to; i++) rows.push(<div key={i} class={i === mid ? 'on' : ''} style={{ top: (i + pad_) * H_ + 'px' }}>{(min + i * step).toFixed(dp)}</div>);
+  return <div class={'wheelbox' + (tall ? ' tall' : '')}><div class="wheel" ref={el} onScroll={scroll} tabIndex={0} role="slider" aria-label={unit} aria-valuenow={v} aria-valuemin={min} aria-valuemax={max} onKeyDown={(e) => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); el.current.scrollTo({ top: (mid + d) * H_ }); } }}><div style={{ height: (count + pad_ * 2) * H_ + 'px', position: 'relative' }}><div class="snaps" style={{ top: pad_ * H_ + 'px' }}>{snaps}</div>{rows}</div></div><em>{unit}</em></div>;
+}
+// Height ruler. Scroll up to go taller.
+export function Ruler({ v, set, min, max, show, unit, ft }) {
+  const el = useRef(), last = useRef(v), G = 12, [mid, setMid] = useState(200); useEffect(() => { setMid(el.current.clientHeight / 2); el.current.scrollTop = (max - v) * G; }, []);
+  const scroll = () => { const x = Math.max(min, Math.min(max, Math.round(max - el.current.scrollTop / G))); if (x !== last.current) { last.current = x; buzz(3); set(x); } };
+  const marks = useMemo(() => { const o = []; if (ft) for (let i = Math.ceil(min / 2.54); i * 2.54 <= max; i++) o.push([i * 2.54, i % 12 === 0 ? i / 12 + '′' : i % 6 === 0 ? '' : null]); else for (let c = min; c <= max; c++) o.push([c, c % 10 === 0 ? c : c % 5 === 0 ? '' : null]); return o.map(([c, l]) => <i key={c} class={l == null ? '' : l === '' ? 'm' : 'l'} style={{ top: (max - c) * G + 'px' }}>{l ? <span>{l}</span> : null}</i>); }, [ft]);
+  return <div class="ruler" style={{ '--mid': mid + 'px' }}><div class="now"><b>{show(v)}</b><small>{unit}</small></div><div class="rs" ref={el} onScroll={scroll} tabIndex={0} role="slider" aria-label="Height" aria-valuenow={v} aria-valuemin={min} aria-valuemax={max} aria-valuetext={show(v) + ' ' + unit} onKeyDown={(e) => { const d = { ArrowUp: 1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); el.current.scrollTop = (max - v - d) * G; } }}><div style={{ height: 'calc(100% + ' + (max - min) * G + 'px)' }}><div class="rm">{marks}</div></div></div><s /></div>;
 }
 // Numbers count up to their new value.
 export function Num({ v, dp = 0 }) {

@@ -7,16 +7,18 @@ import { me, live, nextUp } from './logic.js';
 import { register, Stage, tab, go, home, buzz } from './nav.jsx';
 import { Icon, tap } from './ui.jsx';
 import * as Auth from './screens/auth.jsx';
+import * as SetupS from './screens/setup.jsx';
 import * as Today from './screens/today.jsx';
 import * as Food from './screens/food.jsx';
 import * as Train from './screens/train.jsx';
+import * as PlanS from './screens/plan.jsx';
 import * as Player from './screens/player.jsx';
 import * as Progress from './screens/progress.jsx';
 import * as Friends from './screens/together.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...Today, ...Food, ...Train, ...Player, ...Progress, ...Friends, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...Player, ...Progress, ...Friends, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 
@@ -31,12 +33,12 @@ function App() {
   const u = user.value, [slow, setSlow] = useState(false); rev.value;
   useEffect(() => { const t = setTimeout(() => setSlow(true), 7000); return () => clearTimeout(t); }, [u]);
   useEffect(() => { applyTheme(); }, [me().theme]);
-  const set = u && ready.value && !!me().plan;
+  const set = u && ready.value && !!(me().plan && me().plan.days);
   useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
   if (u === undefined) return <Boot slow={slow} />;
   if (!u) return <Stage><Auth.Welcome /></Stage>;
   if (!ready.value) return <Boot slow={slow} />;
-  if (!me().plan) return <Stage><Auth.Setup /></Stage>;
+  if (!(me().plan && me().plan.days)) return <Stage><SetupS.Setup /></Stage>;
   return <Stage><Tabs /></Stage>;
 }
 document.getElementById('app').textContent = '';
