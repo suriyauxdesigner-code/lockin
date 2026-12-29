@@ -1,0 +1,21 @@
+name: Food photos
+on:
+  push:
+    branches: [main]
+    paths: ['data/photos.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --prefix /tmp/s sharp@0.34.4 && ln -s /tmp/s/node_modules node_modules
+      - run: node scripts/photos.mjs
+      - run: |
+          rm node_modules
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Update food photos" && git pull --rebase && git push)
