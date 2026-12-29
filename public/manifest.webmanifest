@@ -1,0 +1,21 @@
+{
+  "name": "Lockin",
+  "short_name": "Lockin",
+  "description": "Workouts, food and body progress in one place.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#D6F25C",
+  "theme_color": "#F5F5F3",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Start workout", "url": "/?go=workout" },
+    { "name": "Add food", "url": "/?go=food" }
+  ]
+}

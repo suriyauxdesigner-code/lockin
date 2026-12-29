@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Lockin</title>
+    <meta name="description" content="Workouts, food and body progress in one place." />
+    <meta name="theme-color" content="#F5F5F3" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Lockin" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple.png" />
+    <script>
+      try { var t = localStorage.getItem('lk-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"><div class="boot"><b>Lockin</b></div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "name": "lockin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "dev": "vite",
+    "build": "node scripts/assets.mjs && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.2.8",
+    "@hugeicons/core-free-icons": "^4.5.2",
+    "@preact/signals": "^2.5.1",
+    "@supabase/supabase-js": "^2.112.4",
+    "@zxing/browser": "^0.1.5",
+    "@zxing/library": "^0.21.3",
+    "preact": "^10.27.2"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "react-native-body-highlighter": "3.2.0",
+    "sharp": "^0.34.4",
+    "tar": "^7.5.1",
+    "vite": "^7.1.12",
+    "xlsx": "^0.18.5"
+  }
+}

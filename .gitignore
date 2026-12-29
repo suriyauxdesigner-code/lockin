@@ -1,0 +1,7 @@
+node_modules
+dist
+.cache
+public/ex
+public/icons
+src/gen
+.DS_Store

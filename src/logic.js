@@ -1,0 +1,89 @@
+import { signal } from '@preact/signals';
+import { all, one, put, iso, at, shift, keep, kept, newId } from './store.js';
+import { exercise, groups, isTimed, isBody, jump, GROUPS } from './data/guides.js';
+import { template } from './data/templates.js';
+import { add } from './data/foods.js';
+
+export const sel = signal(iso()); // the day being looked at
+export const me = () => (one('me', 'me') || { data: {} }).data;
+export const setMe = (x) => put('me', 'me', { ...me(), ...x });
+export const targets = () => ({ kcal: 2000, p: 100, c: 250, f: 65, water: 2500, ...(me().targets || {}) });
+export const n0 = (x) => Math.round(x || 0).toLocaleString('en-IN');
+export const n1 = (x) => (Math.round((x || 0) * 10) / 10).toLocaleString('en-IN');
+const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const dayName = (s) => DAY[at(s).getDay()];
+export const month = (y, m) => MON[m] + ' ' + y;
+export const short = (s) => { const d = at(s); return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3); };
+export const long = (s) => dayName(s) + ', ' + at(s).getDate() + ' ' + MON[at(s).getMonth()];
+export const ago = (s) => { const n = Math.round((at(iso()) - at(s)) / 864e5); return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : n > 1 && n < 7 ? n + ' days ago' : short(s); };
+export const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+export const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+// Starting targets: Mifflin-St Jeor resting energy, times activity, adjusted for the goal.
+export function suggest({ goal, sex, age, height, weight, days }) {
+  const rest = 10 * weight + 6.25 * height - 5 * age + (sex === 'm' ? 5 : -161), use = rest * (days >= 5 ? 1.6 : days >= 3 ? 1.5 : 1.4);
+  let k = use + ({ muscle: 250, lose: -400, strong: 100, active: 0 }[goal] || 0);
+  if (age < 18) k = Math.max(k, use);
+  k = Math.round(Math.max(k, rest, sex === 'm' ? 1500 : 1200) / 50) * 50;
+  const p = Math.round((weight * ({ muscle: 1.8, lose: 1.8, strong: 1.7, active: 1.4 }[goal] || 1.6)) / 5) * 5, f = Math.round((k * 0.27) / 9 / 5) * 5;
+  return { kcal: k, p, f, c: Math.max(50, Math.round((k - p * 4 - f * 9) / 4 / 5) * 5), water: Math.round((weight * 35) / 250) * 250 };
+}
+
+// Workouts
+export const workouts = () => all('workout').sort((a, b) => (a.data.start < b.data.start ? 1 : -1));
+export const plan = () => { const p = me().plan; if (!p) return null; const t = template(p.tpl); return t ? { ...p, t } : null; };
+export const planDone = (p = plan()) => (p ? workouts().filter((w) => w.data.tpl === p.tpl && w.data.run === p.run).length : 0);
+export function nextUp() { const p = plan(); if (!p) return null; const k = planDone(p) % p.t.days.length; return { ...p.t.days[k], tpl: p.tpl, run: p.run, di: k }; }
+export const isTrainDay = (s) => { const p = plan(); return !!p && s >= p.start && p.week.includes(at(s).getDay()); };
+export const weekNo = () => { const p = plan(); return p ? Math.min(p.t.weeks, Math.floor((at(iso()) - at(p.start)) / 6048e5) + 1) : 0; };
+export const trained = (s) => all('workout').some((w) => w.date === s);
+export const mondayOf = (s) => shift(s, -((at(s).getDay() + 6) % 7));
+export function streak() { const got = new Set(all('workout').map((w) => mondayOf(w.date))); let m = mondayOf(iso()), n = 0; if (!got.has(m)) m = shift(m, -7); while (got.has(m)) { n++; m = shift(m, -7); } return n; }
+export const runs = (ex) => workouts().map((w) => { const i = w.data.items.filter((x) => x.ex === ex).flatMap((x) => x.sets); return i.length ? { date: w.date, id: w.id, start: w.data.start, sets: i } : null; }).filter(Boolean);
+export const topSet = (sets) => sets.reduce((a, b) => (!a || b.kg > a.kg || (b.kg === a.kg && b.reps > a.reps) ? b : a), null);
+export const best = (ex) => topSet(runs(ex).flatMap((r) => r.sets));
+export const rm = (s) => (s.reps === 1 ? s.kg : s.kg * (1 + Math.min(s.reps, 12) / 30));
+export const setText = (e, s) => (isTimed(e) ? s.reps + ' s' + (s.kg ? ' · ' + n1(s.kg) + ' kg' : '') : s.kg ? n1(s.kg) + ' kg × ' + s.reps : s.reps + ' reps');
+// Add weight only after every planned set reached its reps last time.
+export function advise(item) {
+  const e = exercise(item.ex), last = runs(item.ex)[0]; if (!last) return { kg: item.kg || 0, reps: item.reps, up: 0, last: null };
+  const t = topSet(last.sets), hit = last.sets.length >= item.sets && last.sets.every((s) => s.reps >= item.reps && s.kg >= t.kg);
+  if (isTimed(e)) return { kg: t.kg, reps: hit ? Math.min(item.reps + 5 * Math.ceil((Math.min(...last.sets.map((s) => s.reps)) - item.reps + 1) / 5), 120) : item.reps, up: 0, last };
+  if (isBody(e) && !t.kg) return { kg: 0, reps: hit ? Math.min(Math.min(...last.sets.map((s) => s.reps)) + 1, 30) : item.reps, up: 0, last };
+  const j = hit ? jump(e) : 0; return { kg: t.kg + j, reps: item.reps, up: j, last };
+}
+export function setsBy(days = 7) { const from = shift(iso(), -days + 1), o = Object.fromEntries(GROUPS.map((g) => [g, 0])); for (const w of all('workout')) if (w.date >= from) for (const i of w.data.items) for (const g of groups(exercise(i.ex))) o[g] += i.sets.length; return o; }
+export const usedLifts = () => { const o = {}; for (const w of workouts()) for (const i of w.data.items) (o[i.ex] = o[i.ex] || []).push(w.date); return Object.entries(o).sort((a, b) => b[1].length - a[1].length).map(([ex, d]) => ({ ex, n: d.length, last: d[0] })); };
+export const series = (ex) => runs(ex).slice().reverse().map((r) => ({ date: r.date, top: topSet(r.sets), vol: r.sets.reduce((s, x) => s + x.kg * x.reps, 0), id: r.id }));
+export function stalled() { for (const l of usedLifts()) { const e = exercise(l.ex); if (isTimed(e) || isBody(e)) continue; const s = series(l.ex); if (s.length < 4) continue; const old = Math.max(...s.slice(0, -3).map((x) => rm(x.top))); if (Math.max(...s.slice(-3).map((x) => rm(x.top))) <= old + 0.01) return { ex: l.ex, since: s[s.length - 3].date }; } return null; }
+
+// A workout in progress lives on this phone until it is finished.
+export const live = signal(kept('lk-live'));
+export const setLive = (x) => { live.value = x; keep('lk-live', x); };
+export const editLive = (fn) => { const x = structuredClone(live.value); fn(x); setLive(x); };
+export const makeItem = (i) => { const a = advise(i); return { ex: i.ex, goal: i.reps, sets: Array.from({ length: i.sets }, () => ({ kg: a.kg, reps: a.reps, done: false })) }; };
+export const begin = (d) => setLive({ n: d.n, tpl: d.tpl || null, run: d.run || null, di: d.di ?? null, start: Date.now(), at: 0, items: d.items.map(makeItem) });
+export function finish() {
+  const l = live.value, items = l.items.map((i) => ({ ex: i.ex, sets: i.sets.filter((s) => s.done).map(({ kg, reps }) => ({ kg, reps })) })).filter((i) => i.sets.length);
+  if (!items.length) { setLive(null); return null; }
+  const bests = []; for (const i of items) { const e = exercise(i.ex), was = best(i.ex), t = topSet(i.sets); if (was && !isTimed(e) && (t.kg > was.kg || (t.kg === was.kg && t.reps > was.reps))) bests.push({ ex: i.ex, kg: t.kg, reps: t.reps, from: was.kg }); }
+  const vol = Math.round(items.reduce((s, i) => (isTimed(exercise(i.ex)) ? s : s + i.sets.reduce((a, x) => a + x.kg * x.reps, 0)), 0)), id = newId();
+  put('workout', id, { n: l.n, tpl: l.tpl, run: l.run, di: l.di, start: l.start, secs: Math.min(Math.round((Date.now() - l.start) / 1000), 4 * 3600), items, vol, bests }, iso(new Date(l.start)));
+  setLive(null); return id;
+}
+
+// Food
+export const MEALS = ['Breakfast', 'Lunch', 'Snack', 'Dinner'];
+export const mealNow = () => { const h = new Date().getHours(); return h < 11 ? 'Breakfast' : h < 16 ? 'Lunch' : h < 19 ? 'Snack' : 'Dinner'; };
+export const eaten = (s) => all('food').filter((x) => x.date === s).sort((a, b) => a.data.t - b.data.t);
+export const totals = (s) => add(eaten(s).map((x) => x.data.v));
+export const loggedDays = (n) => { const o = []; for (let i = n; i >= 1; i--) { const s = shift(iso(), -i), l = eaten(s); o.push({ s, v: l.length ? add(l.map((x) => x.data.v)) : null }); } return o; };
+export const metGoal = (v) => { const t = targets(); return v.p >= t.p * 0.95 && v.kcal <= t.kcal * 1.1 && v.kcal >= t.kcal * 0.8; };
+const mark = (s) => { const v = totals(s); const m = v.kcal > 0 && metGoal(v), was = one('goal', s); if (v.kcal > 0 || was) { if (!was || was.data.met !== m) put('goal', s, { met: m }, s); } };
+export const eat = (x, s = sel.value) => { const id = put('food', newId(), { t: Date.now(), ...x }, s); mark(s); return id; };
+export const remark = mark;
+export function recent(n = 14) { const o = new Map(); for (const x of all('food').sort((a, b) => b.data.t - a.data.t)) { const k = x.data.n + '|' + x.data.unit; if (!o.has(k)) o.set(k, x.data); if (o.size >= n) break; } return [...o.values()]; }
+export const water = (s) => (one('water', s) || { data: { ml: 0 } }).data.ml;
+export const drink = (ml, s = sel.value) => put('water', s, { ml: Math.max(0, water(s) + ml) }, s);
+export const weights = () => all('weight').sort((a, b) => (a.date > b.date ? 1 : -1));
+export const measures = () => all('measure').sort((a, b) => (a.date > b.date ? 1 : -1));
