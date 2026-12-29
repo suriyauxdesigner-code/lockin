@@ -1127,12 +1127,6 @@
   "lic": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Punjabi_Sarsoon_Ka_Saag.JPG"
  },
- "arbi": {
-  "file": "Colocasia_esculenta_-_amantedarmanin_-_32648831.jpeg",
-  "by": "amantedarmanin",
-  "lic": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Colocasia_esculenta_-_amantedarmanin_-_32648831.jpeg"
- },
  "jackfruit": {
   "file": "The_jackfruit_is_holding_on_to_the_tree.jpg",
   "by": "This work was made by Tushar Hossain and released under the license(s) stated be",
@@ -1151,12 +1145,6 @@
   "lic": "Public domain",
   "url": "https://commons.wikimedia.org/wiki/File:Patates.jpg"
  },
- "karela": {
-  "file": "Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg",
-  "by": "amantedarmanin",
-  "lic": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Momordica_charantia_charantia_-_amantedarmanin_-_133139850.jpeg"
- },
  "stuffedpepper": {
   "file": "Quinoa_stuffed_peppers.jpg",
   "by": "Mark Bonica",
@@ -1174,12 +1162,6 @@
   "by": "Xufanc",
   "lic": "CC BY-SA 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Travancore_Cheera_Thoran.JPG"
- },
- "mushroomcurry": {
-  "file": "Sparrige_Schüppling_(Pholiota_squarrosa).jpg",
-  "by": "Holger Krisp",
-  "lic": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Sparrige_Sch%C3%BCppling_(Pholiota_squarrosa).jpg"
  },
  "rasgulla": {
   "file": "Bengali_Sponge_Roshogolla_in_date_palm_jaggery_syrup.jpg",
@@ -1319,12 +1301,6 @@
   "lic": "CC BY 2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Bara_Brith_(3320696816).jpg"
  },
- "pastry": {
-  "file": "Making_puff_pastry_(butter_and_Water_dough_)_5.jpg",
-  "by": "Roozitaa",
-  "lic": "CC BY-SA 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Making_puff_pastry_(butter_and_Water_dough_)_5.jpg"
- },
  "cake": {
   "file": "Victoria_Sponges.jpg",
   "by": "euphro",
@@ -1439,16 +1415,16 @@
   "lic": "CC0",
   "url": "https://commons.wikimedia.org/wiki/File:Fruits_jam_variants.jpg"
  },
- "dip": {
-  "file": "Showing_how_to_dip_a_piece_of_sushi_into_a_bowl_of_soy_sauce.jpg",
-  "by": "Bodhi Peace",
-  "lic": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Showing_how_to_dip_a_piece_of_sushi_into_a_bowl_of_soy_sauce.jpg"
- },
  "coleslaw": {
   "file": "2015-12-20_Spitzkohlsalat_mit_Möhren_anagoria.JPG",
   "by": "Anagoria",
   "lic": "CC BY 3.0",
   "url": "https://commons.wikimedia.org/wiki/File:2015-12-20_Spitzkohlsalat_mit_M%C3%B6hren_anagoria.JPG"
+ },
+ "shahitukda": {
+  "file": "Double_ka_meetha_with_a_big_spoon.jpg",
+  "by": "Muzammil",
+  "lic": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Double_ka_meetha_with_a_big_spoon.jpg"
  }
 }
