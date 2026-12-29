@@ -10,10 +10,16 @@ const wait = (s) => new Promise((r) => setTimeout(r, s));
 const get = async (u) => { for (let n = 1; n < 7; n++) { const r = await fetch(u, { headers: H }); if (r.ok) return r; await wait((+r.headers.get('retry-after') || n * 4) * 1000); } throw new Error('failed ' + u); };
 const plain = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/\s+/g, ' ').trim().slice(0, 80);
 const bad = [];
-for (const [slug, file] of Object.entries(list)) {
+// wiki-photos.txt names Wikipedia articles; their main picture is used.
+for (const l of fs.readFileSync('data/wiki-photos.txt', 'utf8').trim().split('\n')) { const i = l.indexOf('='); if (!list[l.slice(0, i)]) list[l.slice(0, i)] = 'wiki:' + l.slice(i + 1); }
+for (let [slug, file] of Object.entries(list)) {
   const to = out + '/' + slug + '.webp';
   if (fs.existsSync(to) && credits[slug] && credits[slug].file === file) continue;
   try {
+    if (file.startsWith('wiki:')) {
+      const w = await (await get('https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name&titles=' + encodeURIComponent(file.slice(5)))).json(), pg = Object.values(w.query.pages)[0];
+      if (!pg.pageimage) throw new Error('no picture for ' + file); if (credits[slug] && credits[slug].file === pg.pageimage && fs.existsSync(to)) continue; file = pg.pageimage;
+    }
     const q = await (await get('https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=960&titles=' + encodeURIComponent('File:' + file))).json();
     const i = Object.values(q.query.pages)[0].imageinfo[0], m = i.extmetadata || {};
     const lic = plain(m.LicenseShortName && m.LicenseShortName.value);

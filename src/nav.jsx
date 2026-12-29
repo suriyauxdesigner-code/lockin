@@ -21,7 +21,7 @@ addEventListener('popstate', () => { const l = live(), extra = l.slice(depth());
 history.replaceState({ d: 0 }, '');
 export const toast = (text, act, fn) => { clearTimeout(tt); toastMsg.value = { text, act, fn, id: ++n }; tt = setTimeout(() => { toastMsg.value = null; }, act ? 5000 : 2800); };
 
-function Layer({ l, under, sunk }) {
+function Layer({ l, under, sunk, sunkAll }) {
   const el = useRef(), V = views[l.name];
   useEffect(() => { // swipe from the left edge to go back
     if (l.sheet) return; const e = el.current; let x0 = null, dx = 0, y0 = 0;
@@ -33,7 +33,7 @@ function Layer({ l, under, sunk }) {
   }, []);
   if (!V) return null;
   if (l.sheet) return <Sheet l={l}><V {...l.props} /></Sheet>;
-  return <section ref={el} class={'page' + (l.out ? ' out' : '') + (under ? ' under' : '') + (sunk ? ' dip' : '')} inert={under || sunk || l.out}><V {...l.props} /></section>;
+  return <section ref={el} class={'page' + (l.out ? ' out' : '') + (under ? ' under' : '') + (under && sunkAll ? ' gone' : '') + (sunk ? ' dip' : '')} inert={under || sunk || l.out}><V {...l.props} /></section>;
 }
 function Sheet({ l, children }) {
   const el = useRef(), bg = useRef();
@@ -52,8 +52,8 @@ function Sheet({ l, children }) {
 }
 export function Stage({ children }) {
   const ls = layers.value, on = ls.filter((l) => !l.out), pages = on.filter((l) => !l.sheet), sheetUp = on.length && on[on.length - 1].sheet, topPage = pages[pages.length - 1];
-  return <><div class={'root' + (pages.length ? ' under' : '') + (sheetUp && !pages.length ? ' dip' : '')} inert={on.length > 0}>{children}</div>
-    {ls.map((l) => <Layer key={l.id} l={l} under={!l.sheet && !l.out && topPage && topPage.id !== l.id} sunk={!l.sheet && sheetUp && topPage && topPage.id === l.id} />)}
+  return <><div class={'root' + (pages.length ? ' under' : '') + (pages.length && sheetUp ? ' gone' : '') + (sheetUp && !pages.length ? ' dip' : '')} inert={on.length > 0}>{children}</div>
+    {ls.map((l) => <Layer key={l.id} l={l} under={!l.sheet && !l.out && topPage && topPage.id !== l.id} sunkAll={!!sheetUp} sunk={!l.sheet && sheetUp && topPage && topPage.id === l.id} />)}
     <Toast /></>;
 }
 function Toast() {
