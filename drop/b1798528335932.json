@@ -1,0 +1,1 @@
+{"patches":[["scripts/photos.mjs","fs.writeFileSync(cred,","for (const k of Object.keys(credits)) if (!list[k] || !fs.existsSync(out + '/' + k + '.webp')) delete credits[k];\nfs.writeFileSync(cred,"]]}
