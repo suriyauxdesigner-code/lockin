@@ -2,6 +2,7 @@ import { render } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import '@fontsource-variable/geist';
 import './app.css';
+import { native, call } from './native.js';
 import { start, user, ready, rev } from './store.js';
 import { me, live, nextUp } from './logic.js';
 import { register, Stage, tab, go, home, buzz } from './nav.jsx';
@@ -15,13 +16,14 @@ import * as PlanS from './screens/plan.jsx';
 import * as RunS from './screens/run.jsx';
 import * as RoutineS from './screens/routine.jsx';
 import * as MuscleS from './screens/muscle.jsx';
+import * as StepsS from './screens/steps.jsx';
 import * as Player from './screens/player.jsx';
 import * as Progress from './screens/progress.jsx';
 import * as Friends from './screens/together.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...Player, ...Progress, ...Friends, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 
@@ -37,7 +39,7 @@ function App() {
   useEffect(() => { const t = setTimeout(() => setSlow(true), 7000); return () => clearTimeout(t); }, [u]);
   useEffect(() => { applyTheme(); }, [me().theme, me().accent]);
   const set = u && ready.value && !!(me().plan && me().plan.days);
-  useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
+  useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'run') go('Track'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
   if (u === undefined) return <Boot slow={slow} />;
   if (!u) return <Stage><Auth.Welcome /></Stage>;
   if (!ready.value) return <Boot slow={slow} />;
@@ -47,4 +49,5 @@ function App() {
 document.getElementById('app').textContent = '';
 render(<App />, document.getElementById('app'));
 start(); home();
+if (native) { let end = 0, asked = false; live.subscribe((l) => { const x = (l && l.restEnd) || 0; if (l && !asked) { asked = true; call('askNotes').catch(() => {}); } if (x !== end) { end = x; call('rest', { at: x }).catch(() => {}); } }); }
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js').catch(() => {});

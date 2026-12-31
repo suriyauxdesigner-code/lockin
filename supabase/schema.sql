@@ -7,7 +7,7 @@ create table public.profiles (
 );
 create table public.records (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
-  kind text not null check (kind in ('me','workout','routine','food','water','weight','measure','dish','goal','photo','run')),
+  kind text not null check (kind in ('me','workout','routine','food','water','weight','measure','dish','goal','photo','run','steps')),
   id text not null check (char_length(id) <= 80),
   date date,
   data jsonb not null default '{}' check (octet_length(data::text) < 100000),
@@ -24,6 +24,7 @@ create table public.shares (
   food boolean not null default false,
   body boolean not null default false,
   photos boolean not null default false,
+  steps boolean not null default false,
   created_at timestamptz not null default now(),
   primary key (owner, viewer), check (owner <> viewer)
 );
@@ -51,7 +52,7 @@ create function public.is_friend(other uuid) returns boolean language sql stable
 create function public.can_read(person uuid, k text) returns boolean language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.shares s where s.owner = person and s.viewer = (select auth.uid()) and case k
     when 'workout' then s.workouts when 'goal' then s.goals when 'food' then s.food when 'water' then s.food
-    when 'weight' then s.body when 'measure' then s.body when 'photo' then s.photos else false end) $$;
+    when 'weight' then s.body when 'measure' then s.body when 'photo' then s.photos when 'steps' then s.steps else false end) $$;
 
 create function public.create_invite() returns text language plpgsql security definer set search_path = '' as $$
 declare c text; me uuid := auth.uid(); b bytea; abc text := 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -102,7 +103,7 @@ create policy "take back" on public.reactions for delete to authenticated using 
 revoke all on public.profiles, public.records, public.shares, public.invites, public.reactions from anon, authenticated;
 grant select, insert, update on public.profiles to authenticated;
 grant select, insert, update, delete on public.records to authenticated;
-grant select, update (workouts, goals, food, body, photos) on public.shares to authenticated;
+grant select, update (workouts, goals, food, body, photos, steps) on public.shares to authenticated;
 grant select on public.invites to authenticated;
 grant select, insert, delete on public.reactions to authenticated;
 revoke execute on all functions in schema public from public, anon;

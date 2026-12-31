@@ -7,8 +7,10 @@ import { bmi, band, lowest, kgAt, LB, BUILDS } from '../body.js';
 import { Gauge } from './setup.jsx';
 import { moves } from '../run.js';
 import { RunRow } from './run.jsx';
+import { lastDays } from '../steps.js';
 import { exercise, isTimed, isBody } from '../data/guides.js';
 
+const avgSteps = () => { const l = lastDays(8).slice(0, 7).filter((x) => x.n > 0); return l.length ? Math.round(l.reduce((a, x) => a + x.n, 0) / l.length) : 0; };
 export function ProgressTab() {
   const s = setsBy(), any = Object.values(s).some(Boolean), st = stalled(), d = loggedDays(7).filter((x) => x.v), low = d.filter((x) => x.v.p < targets().p * 0.95).length, lifts = usedLifts().slice(0, 4), w = weights(), ph = all('photo'), least = Object.entries(s).sort((a, b) => a[1] - b[1])[0];
   const tip = st ? { t: exercise(st.ex).n + ' hasn’t moved since ' + short(st.since), s: d.length >= 4 && low > d.length / 2 ? 'Your protein was under goal on ' + low + ' of ' + d.length + ' logged days. Eating more on training days may help.' : 'Try one more set, or take a little weight off and build back up with cleaner reps.', go: () => (d.length >= 4 && low > d.length / 2 ? go('Nutrition') : go('Lift', { ex: st.ex })) }
@@ -18,7 +20,8 @@ export function ProgressTab() {
     {tip && <button class="card lime" style="gap:10px" onClick={tap(tip.go)}><span class="fx" style="gap:8px;font-size:14px;font-weight:500"><Icon i="bolt" s={20} />Worth a look</span><h2>{tip.t}</h2><p style="font-size:14px;line-height:20px">{tip.s}</p></button>}
     <div class="card" style="gap:8px"><div class="fx sb"><h3>Sets by muscle</h3><Badge>Last 7 days</Badge></div>{any ? <Radar data={s} /> : <p class="nochart">Finish a workout to see which muscles you’ve trained.</p>}</div>
     <Head t="Lifts" />{lifts.length ? <div class="col gap8">{lifts.map((l) => { const e = exercise(l.ex), q = series(l.ex), b = best(l.ex), t = isTimed(e) || (isBody(e) && !b.kg), v = q.map((x) => (t ? x.top.reps : x.top.kg)), up = v[v.length - 1] - v[0]; return <button class="row pics" key={l.ex} onClick={tap(() => go('Lift', { ex: l.ex }))}><Ex id={l.ex} /><span class="tx"><b>{e.n}</b><small>Best {setText(e, b)}</small></span>{v.length > 1 && <span style="display:grid;justify-items:end"><Spark vs={v} /><small style={{ fontSize: '12px', lineHeight: '16px', color: up > 0 ? 'var(--ok)' : '' }}>{up > 0 ? '+' : ''}{n1(up)}{t ? (isTimed(e) ? ' s' : ' reps') : ' kg'}</small></span>}</button>; })}</div> : <Row i="dumbbell" t="No lifts yet" s="Your first workout starts the chart" />}
-    <Head t="Runs and walks" a={moves().length ? 'See all' : null} onA={() => go('Runs')} />{moves().length ? <div class="col gap8">{moves().slice(0, 2).map((x) => <RunRow key={x.id} x={x} date />)}</div> : <Row i="run" t="Nothing yet" s="Record a run or walk with GPS" onClick={() => go('Track')} />}
+    <Head t="Steps" /><Row i="steps" t={avgSteps() ? n0(avgSteps()) + ' a day' : 'Steps'} s={avgSteps() ? 'Average over the last 7 days' : 'See your days and set a goal'} onClick={() => go('Steps')} />
+    <Head t="Cardio" a={moves().length ? 'See all' : null} onA={() => go('Runs')} />{moves().length ? <div class="col gap8">{moves().slice(0, 2).map((x) => <RunRow key={x.id} x={x} date />)}</div> : <Row i="run" t="Nothing yet" s="Record a run, walk, ride or treadmill" onClick={() => go('Track')} />}
     <Head t="Body" /><Row i="scale" t="Weight and measurements" s={w.length ? wNum(w[w.length - 1].data.kg) + ' ' + wUnit() + ', ' + ago(w[w.length - 1].date).toLowerCase() : 'Nothing logged yet'} onClick={() => go('BodyPage')} /><Row i="image" t="Progress photos" s={ph.length ? plural(ph.length, 'photo') : 'Private to you'} onClick={() => go('Photos')} /></div></div></div>;
 }
 export function Lift({ ex }) {

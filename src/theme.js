@@ -1,4 +1,5 @@
 import { me } from './logic.js';
+import { bars, native } from './native.js';
 import { keep, kept } from './store.js';
 // The colour people pick. c fills buttons and cards and always carries dark text; a is a touch stronger, for charts.
 export const ACCENTS = [['orange', 'Orange', '#FF8F45', '#FF7F2E'], ['green', 'Green', '#7ED6A2', '#5CC988'], ['blue', 'Blue', '#86BEFF', '#5FA8FB'], ['teal', 'Teal', '#6FD3CC', '#48C2BA'], ['purple', 'Purple', '#BBA6FF', '#A48BFA'], ['pink', 'Pink', '#FF9CBF', '#FB7FAA'], ['yellow', 'Yellow', '#FFD45C', '#F9C430'], ['sand', 'Sand', '#DCC9A8', '#CDB488'], ['lime', 'Lime', '#D6F25C', '#C9EC34']];
@@ -20,11 +21,11 @@ export function applyTheme() {
   let t = me().theme; if (!t) { try { t = localStorage.getItem('lk-theme') || 'light'; } catch { t = 'light'; } }
   try { localStorage.setItem('lk-theme', t); } catch { /* blocked */ }
   const v = t === 'auto' ? (dark.matches ? 'dark' : 'light') : t;
-  document.documentElement.dataset.theme = v; document.querySelector('meta[name=theme-color]').content = v === 'dark' ? '#0B0B0A' : '#F5F5F3'; applyAccent();
+  document.documentElement.dataset.theme = v; document.querySelector('meta[name=theme-color]').content = v === 'dark' ? '#0B0B0A' : '#F5F5F3'; applyAccent(); bars(v === 'dark');
 }
 dark.addEventListener('change', applyTheme);
 export let prompt = null;
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; });
-export const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+export const installed = () => native || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 export const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 export const hidden = (k) => !!kept('lk-hide-' + k);
