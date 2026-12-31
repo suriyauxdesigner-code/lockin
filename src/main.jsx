@@ -5,7 +5,7 @@ import './app.css';
 import { native, call } from './native.js';
 import { start, user, ready, rev } from './store.js';
 import { me, live, nextUp } from './logic.js';
-import { register, Stage, tab, go, home, buzz } from './nav.jsx';
+import { register, Stage, tab, go, sheet, home, buzz } from './nav.jsx';
 import { Icon, tap } from './ui.jsx';
 import * as Auth from './screens/auth.jsx';
 import * as SetupS from './screens/setup.jsx';
@@ -21,10 +21,11 @@ import * as Player from './screens/player.jsx';
 import * as Progress from './screens/progress.jsx';
 import * as Friends from './screens/together.jsx';
 import * as ColourS from './screens/colour.jsx';
+import * as RemindS from './screens/remind.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...ColourS, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...ColourS, ...RemindS, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 
@@ -40,7 +41,7 @@ function App() {
   useEffect(() => { const t = setTimeout(() => setSlow(true), 7000); return () => clearTimeout(t); }, [u]);
   useEffect(() => { applyTheme(); }, [me().theme, me().accent]);
   const set = u && ready.value && !!(me().plan && me().plan.days);
-  useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'run') go('Track'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
+  useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'run') go('Track'); if (w === 'steps') go('Steps'); if (w === 'water') sheet('Water'); if (w === 'weigh') sheet('WeightSheet'); if (w === 'alarm') go('Remind'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
   if (u === undefined) return <Boot slow={slow} />;
   if (!u) return <Stage><Auth.Welcome /></Stage>;
   if (!ready.value) return <Boot slow={slow} />;

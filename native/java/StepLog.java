@@ -5,17 +5,21 @@ import android.provider.Settings;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-/** Turns the phone's running step total into steps per day. */
+/** Steps per day, and where the phone's own running total stood when it was last read. */
 class StepLog {
-    private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("steps", Context.MODE_PRIVATE); }
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("steps", Context.MODE_PRIVATE); }
     private static SimpleDateFormat form() { return new SimpleDateFormat("yyyy-MM-dd", Locale.US); }
-    static synchronized void feed(Context c, long total, long now) {
-        SharedPreferences p = prefs(c); int boot = Settings.Global.getInt(c.getContentResolver(), "boot_count", 0); long last = p.getLong("last", -1), at = p.getLong("at", 0); SharedPreferences.Editor e = p.edit();
-        // The sensor counts from the last restart. The first reading is only a starting point.
-        if (last >= 0 && now >= at) for (Map.Entry<String, Long> x : split(at, now, boot != p.getInt("boot", boot) || total < last ? total : total - last).entrySet()) e.putLong("d" + x.getKey(), p.getLong("d" + x.getKey(), 0) + x.getValue());
-        String old = form().format(new Date(now - 60L * 86400000)); for (String k : p.getAll().keySet()) if (k.startsWith("d2") && k.substring(1).compareTo(old) < 0) e.remove(k);
-        e.putLong("last", total).putLong("at", now).putInt("boot", boot).apply();
+    /** Notes a new total. Returns how many steps are new and the time of the reading before it, or null the first time. */
+    static synchronized long[] read(Context c, long total, long now) {
+        SharedPreferences p = prefs(c); int boot = Settings.Global.getInt(c.getContentResolver(), "boot_count", 0); long last = p.getLong("last", -1), at = p.getLong("at", 0);
+        p.edit().putLong("last", total).putLong("at", Math.max(now, at)).putInt("boot", boot).apply();
+        if (last < 0) return null; return new long[] { boot != p.getInt("boot", boot) || total < last ? total : total - last, Math.min(at, now) }; // the sensor starts again from zero when the phone restarts
     }
+    static synchronized void add(Context c, long from, long to, long n) {
+        SharedPreferences p = prefs(c); SharedPreferences.Editor e = p.edit(); for (Map.Entry<String, Long> x : split(from, to, n).entrySet()) e.putLong("d" + x.getKey(), p.getLong("d" + x.getKey(), 0) + x.getValue());
+        String old = form().format(new Date(to - 60L * 86400000)); for (String k : p.getAll().keySet()) if (k.startsWith("d2") && k.substring(1).compareTo(old) < 0) e.remove(k); e.apply();
+    }
+    static long today(Context c) { return prefs(c).getLong("d" + form().format(new Date()), 0); }
     /** Shares steps between days when no reading was taken around midnight. */
     static Map<String, Long> split(long from, long to, long n) {
         Map<String, Long> m = new TreeMap<>(); if (n <= 0) return m; long left = n, a = from; double all = Math.max(1, to - from);

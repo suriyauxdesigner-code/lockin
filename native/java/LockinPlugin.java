@@ -26,7 +26,7 @@ public class LockinPlugin extends Plugin {
     private boolean notes() { return Build.VERSION.SDK_INT < 33 || has("android.permission.POST_NOTIFICATIONS"); }
     private JSObject state() {
         JSObject o = new JSObject(); LocationManager m = getContext().getSystemService(LocationManager.class); boolean g = false; try { g = m.isProviderEnabled(LocationManager.GPS_PROVIDER); } catch (RuntimeException e) { /* no GPS */ }
-        o.put("version", BuildConfig.VERSION_CODE); o.put("on", TrackService.on); o.put("location", has(Manifest.permission.ACCESS_FINE_LOCATION)); o.put("notes", notes()); o.put("gps", g);
+        o.put("version", BuildConfig.VERSION_CODE); o.put("on", TrackService.on); o.put("location", has(Manifest.permission.ACCESS_FINE_LOCATION)); o.put("notes", notes() && getContext().getSystemService(android.app.NotificationManager.class).areNotificationsEnabled()); o.put("full", Build.VERSION.SDK_INT < 34 || getContext().getSystemService(android.app.NotificationManager.class).canUseFullScreenIntent()); o.put("gps", g);
         o.put("free", getContext().getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getContext().getPackageName())); return o;
     }
     @Override protected void handleOnResume() { RestAlarm.front = true; Steps.front(getContext(), true); } @Override protected void handleOnPause() { RestAlarm.front = false; Steps.front(getContext(), false); }
@@ -36,12 +36,17 @@ public class LockinPlugin extends Plugin {
     @PermissionCallback private void asked(PluginCall c) { c.resolve(state()); }
 
     @PluginMethod public void steps(PluginCall c) {
-        Context x = getContext(); boolean ok = Steps.allowed(x); JSObject o = new JSObject(), d = new JSObject(); o.put("sensor", Steps.sensor(x) != null || Recorder.usable(x)); o.put("allowed", ok);
-        if (ok) { Steps.front(x, RestAlarm.front); Steps.schedule(x); Recorder.refresh(x); for (java.util.Map.Entry<String, Long> e : Recorder.merge(StepLog.days(x)).entrySet()) d.put(e.getKey(), e.getValue()); }
+        Context x = getContext(); boolean ok = Steps.allowed(x); JSObject o = new JSObject(), d = new JSObject(); o.put("sensor", Steps.sensor(x) != null); o.put("allowed", ok);
+        if (ok) { Steps.front(x, RestAlarm.front); Steps.schedule(x); if (c.getBoolean("watch") != null) StepWatch.set(x, c.getBoolean("watch", true), c.getInt("goal", 8000)); for (java.util.Map.Entry<String, Long> e : StepLog.days(x).entrySet()) d.put(e.getKey(), e.getValue()); }
         o.put("days", d); c.resolve(o);
     }
     @PluginMethod public void askSteps(PluginCall c) { if (Steps.allowed(getContext())) steps(c); else requestPermissionForAlias("steps", c, "askedSteps"); }
     @PermissionCallback private void askedSteps(PluginCall c) { steps(c); }
+
+    @PluginMethod public void plan(PluginCall c) { Planner.save(getContext(), c.getArray("items", new JSArray()).toString()); c.resolve(); }
+    @PluginMethod public void test(PluginCall c) { Planner.test(getContext(), c.getString("k", "n"), c.getObject("item", new JSObject()).toString()); c.resolve(); }
+    @PluginMethod public void pickSound(PluginCall c) { Intent i = new Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALARM).putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false).putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true); String s = c.getString("sound"); if (s != null) i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(s)); try { startActivityForResult(c, i, "picked"); } catch (ActivityNotFoundException e) { c.reject("No sound picker"); } }
+    @ActivityCallback private void picked(PluginCall c, androidx.activity.result.ActivityResult r) { if (c == null) return; Uri u = r.getData() == null ? null : r.getData().getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI); JSObject o = new JSObject(); if (u != null) { o.put("sound", u.toString()); android.media.Ringtone q = android.media.RingtoneManager.getRingtone(getContext(), u); o.put("title", q == null ? "Chosen sound" : q.getTitle(getContext())); } c.resolve(o); }
 
     @PluginMethod public void start(PluginCall c) {
         if (!has(Manifest.permission.ACCESS_FINE_LOCATION)) { c.reject("Location is not allowed"); return; }
@@ -64,7 +69,7 @@ public class LockinPlugin extends Plugin {
     @PluginMethod public void awake(PluginCall c) { boolean on = c.getBoolean("on", false); getActivity().runOnUiThread(() -> { if (on) getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); else getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); c.resolve(); }); }
     @PluginMethod public void bars(PluginCall c) { getActivity().runOnUiThread(() -> { ((MainActivity) getActivity()).bars(c.getString("color", "#F5F5F3"), c.getBoolean("dark", false)); c.resolve(); }); }
     @PluginMethod public void battery(PluginCall c) { try { getActivity().startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getContext().getPackageName()))); } catch (ActivityNotFoundException e) { getActivity().startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } c.resolve(); }
-    @PluginMethod public void settings(PluginCall c) { getActivity().startActivity("gps".equals(c.getString("what")) ? new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getContext().getPackageName()))); c.resolve(); }
+    @PluginMethod public void settings(PluginCall c) { String w = c.getString("what", "app"); getActivity().startActivity(w.equals("notes") ? new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getContext().getPackageName()) : w.equals("full") && Build.VERSION.SDK_INT >= 34 ? new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:" + getContext().getPackageName())) : w.equals("gps") ? new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS) : new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getContext().getPackageName()))); c.resolve(); }
 
     @PluginMethod public void share(PluginCall c) {
         try {

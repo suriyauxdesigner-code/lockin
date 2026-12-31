@@ -18,10 +18,10 @@ let saved = 0, busy = false;
 export async function pullSteps(force) {
   if (!native || busy || !user.value || !ready.value) return; busy = true;
   try {
-    const r = await call('steps'), t = iso(); stepsOn.value = { sensor: r.sensor, allowed: r.allowed }; if (!user.value) return;
+    const r = await call('steps', { watch: me().stepWatch !== false, goal: goalOf() }), t = iso(); stepsOn.value = { sensor: r.sensor, allowed: r.allowed }; if (!user.value) return;
     now.value = (r.days || {})[t] || 0; const due = force || Date.now() - saved > 120000; if (due) saved = Date.now();
     for (const [s, n] of Object.entries(r.days || {})) { const o = (one('steps', s) || {}).data || {}; if (n > (o.n || 0) && (due || s !== t)) put('steps', s, { ...o, n }, s); }
   } catch { /* an older app without steps */ } finally { busy = false; }
 }
-export const askSteps = () => call('askSteps').then(() => pullSteps(true));
+export const askSteps = () => call('askSteps').then(() => call('askNotes')).catch(() => {}).then(() => pullSteps(true));
 if (native) { setInterval(() => { if (!document.hidden) pullSteps(); }, 5000); document.addEventListener('visibilitychange', () => pullSteps(true)); ready.subscribe((x) => { if (x) setTimeout(() => pullSteps(true), 300); }); user.subscribe((u) => { if (!u) now.value = 0; }); }

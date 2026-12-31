@@ -1,10 +1,10 @@
 import { useState } from 'preact/hooks';
 import { iso, shift } from '../store.js';
-import { ago, long, n0, n1, sel, short } from '../logic.js';
+import { ago, long, me, n0, n1, setMe, short } from '../logic.js';
 import { back, buzz, go, sheet, toast } from '../nav.jsx';
-import { Bar, Btn, Field, Head, IB, Icon, Line, Note, Num, Page, Row, SheetHead, Stat, Stepper, num, tap } from '../ui.jsx';
+import { Bar, Btn, Field, Head, IB, Icon, Line, Note, Num, Page, Row, SheetHead, Stat, Stepper, Switch, num, tap } from '../ui.jsx';
 import { APK, android, call, native, openLink } from '../native.js';
-import { anySteps, askSteps, goalOf, lastDays, setGoal, stepKm, stepsOf, stepsOn, typeSteps } from '../steps.js';
+import { anySteps, askSteps, goalOf, lastDays, pullSteps, setGoal, stepKm, stepsOf, stepsOn, typeSteps } from '../steps.js';
 
 const allow = () => askSteps().then(() => { if (!stepsOn.value || !stepsOn.value.allowed) { toast('Allow “Physical activity” to count steps', 'Settings', () => call('settings', { what: 'app' })); } }).catch(() => toast('Update the Lockin app to count steps'));
 export function StepsCard({ s }) {
@@ -22,8 +22,9 @@ export function Steps() {
     <div class="three"><Stat l="Daily average" v={wk.length ? n0(wk.reduce((a, x) => a + x.n, 0) / wk.length) : '–'} /><Stat l="Goal met" v={m.filter((x) => x.n >= g).length} u="days" /><Stat l="Best day" v={best ? n0(best.n) : '–'} /></div>
     <div class="card"><small>Daily goal</small><Stepper v={g} set={setGoal} step={500} min={1000} max={50000} /></div>
     {got.length > 2 && <><Head t="Last 30 days" /><div class="card"><Line label="Steps a day" pts={got.map((x) => ({ v: x.n, l: short(x.s), t: n0(x.n) }))} /></div></>}
+    {native && p && p.sensor && p.allowed && <div class="card tight"><div class="fx" style="padding:12px 0"><span class="g"><b style="font-size:15px">Check my steps all day</b><small style="display:block">Ignores a shaken or waving phone, also with Lockin closed. Shows a quiet notification with your steps.</small></span><Switch on={me().stepWatch !== false} set={(v) => { setMe({ stepWatch: v }); setTimeout(() => pullSteps(true), 200); }} label="Check my steps all day" /></div></div>}
     {!native && android && <Row i="download" t="Count steps automatically" s="Get the Android app" onClick={() => openLink(APK)} />}
-    <Note>{native ? 'Your phone has to be on you. Steps from before you allowed this can’t be counted. ' : 'Websites can’t read your phone’s step sensor, so you add steps here by hand. '}Steps don’t add to your calorie target, because it already includes your activity level.</Note></Page>;
+    <Note>{native ? 'Steps appear a few seconds after you start, once Lockin is sure you’re walking. A few steps on the spot don’t count. Your phone has to be on you. ' : 'Websites can’t read your phone’s step sensor, so you add steps here by hand. '}Steps don’t add to your calorie target, because it already includes your activity level.</Note></Page>;
 }
 export function StepsAdd({ s }) {
   const [day, setDay] = useState(s || iso()), [n, set] = useState(''), v = Math.round(num(n)), was = stepsOf(day);

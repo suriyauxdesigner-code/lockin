@@ -4,7 +4,7 @@ import { signal } from '@preact/signals';
 const C = window.Capacitor;
 export const native = !!(C && C.isNativePlatform && C.isNativePlatform());
 export const call = (m, o = {}) => (native ? C.nativePromise('Lk', m, o) : Promise.reject(new Error('Not in the app')));
-export const APK = 'https://github.com/suriyauxdesigner-code/lockin/releases/latest/download/lockin.apk', NEED = 1;
+export const APK = 'https://github.com/suriyauxdesigner-code/lockin/releases/latest/download/lockin.apk', NEED = 4;
 export const android = /Android/i.test(navigator.userAgent);
 export const phone = signal(null); // what the app shell reports: version, permissions, battery setting
 export const check = () => (native ? call('ready').then((x) => { phone.value = x; return x; }).catch(() => null) : Promise.resolve(null));

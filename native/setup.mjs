@@ -5,7 +5,7 @@ const edit = (f, ...p) => { let t = read(f); for (const [a, b] of p) { if (!t.in
 const write = (f, t) => { fs.mkdirSync(f.slice(0, f.lastIndexOf('/')), { recursive: true }); fs.writeFileSync(f, t); };
 fs.rmSync(A + 'java', { recursive: true }); fs.mkdirSync(J, { recursive: true }); for (const f of fs.readdirSync('java')) fs.copyFileSync('java/' + f, J + f);
 
-const uses = ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_LOCATION', 'POST_NOTIFICATIONS', 'WAKE_LOCK', 'VIBRATE', 'CAMERA', 'USE_EXACT_ALARM', 'ACTIVITY_RECOGNITION', 'RECEIVE_BOOT_COMPLETED', 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'].map((p) => '    <uses-permission android:name="android.permission.' + p + '" />').join('\n');
+const uses = ['ACCESS_COARSE_LOCATION', 'ACCESS_FINE_LOCATION', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_LOCATION', 'POST_NOTIFICATIONS', 'WAKE_LOCK', 'VIBRATE', 'CAMERA', 'USE_EXACT_ALARM', 'ACTIVITY_RECOGNITION', 'FOREGROUND_SERVICE_HEALTH', 'FOREGROUND_SERVICE_SYSTEM_EXEMPTED', 'USE_FULL_SCREEN_INTENT', 'RECEIVE_BOOT_COMPLETED', 'REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'].map((p) => '    <uses-permission android:name="android.permission.' + p + '" />').join('\n');
 edit(A + 'AndroidManifest.xml', ['    <!-- Permissions -->', uses + `
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -14,6 +14,10 @@ edit(A + 'AndroidManifest.xml', ['    <!-- Permissions -->', uses + `
   ['android:allowBackup="true"', 'android:allowBackup="false"'],
   ['            </intent-filter>', '            </intent-filter>\n            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />'],
   ['        <provider', `        <service android:name=".TrackService" android:exported="false" android:foregroundServiceType="location" />
+        <service android:name=".StepWatch" android:exported="false" android:foregroundServiceType="health" />
+        <service android:name=".AlarmService" android:exported="false" android:foregroundServiceType="systemExempted" />
+        <activity android:name=".AlarmActivity" android:exported="false" android:launchMode="singleInstance" android:excludeFromRecents="true" android:taskAffinity="" android:showWhenLocked="true" android:turnScreenOn="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <receiver android:name=".Planner" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
         <receiver android:name=".RestAlarm" android:exported="false" />
         <receiver android:name=".Steps" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED" /><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter></receiver>
 
@@ -31,4 +35,4 @@ write(R + 'values/colors.xml', '<?xml version="1.0" encoding="utf-8"?>\n<resourc
 
 // Version and signing. The same key every time, so a new version installs over the old one.
 const n = +process.env.BUILD || 1; edit('android/variables.gradle', ['minSdkVersion = 23', 'minSdkVersion = 26']);
-edit('android/app/build.gradle', ['versionCode 1', 'versionCode ' + n], ['versionName "1.0"', 'versionName "1.' + n + '"'], ['    buildTypes {', "    buildFeatures { buildConfig true }\n    signingConfigs { release { storeFile file(System.getenv('KEYSTORE')); storePassword System.getenv('KEYPASS'); keyAlias 'lockin'; keyPassword System.getenv('KEYPASS') } }\n    buildTypes {"], ['            minifyEnabled false', '            signingConfig signingConfigs.release\n            minifyEnabled false'], ["    implementation project(':capacitor-android')", "    implementation project(':capacitor-android')\n    implementation \"androidx.core:core:$androidxCoreVersion\"\n    implementation 'com.google.android.gms:play-services-fitness:21.2.0'"]);
+edit('android/app/build.gradle', ['versionCode 1', 'versionCode ' + n], ['versionName "1.0"', 'versionName "1.' + n + '"'], ['    buildTypes {', "    buildFeatures { buildConfig true }\n    signingConfigs { release { storeFile file(System.getenv('KEYSTORE')); storePassword System.getenv('KEYPASS'); keyAlias 'lockin'; keyPassword System.getenv('KEYPASS') } }\n    buildTypes {"], ['            minifyEnabled false', '            signingConfig signingConfigs.release\n            minifyEnabled false'], ["    implementation project(':capacitor-android')", "    implementation project(':capacitor-android')\n    implementation \"androidx.core:core:$androidxCoreVersion\""]);
