@@ -98,7 +98,7 @@ for (const [k, f] of [['front', 'bodyFront'], ['back', 'bodyBack']]) body[k] = n
 fs.writeFileSync(gen + '/body.json', JSON.stringify(body));
 
 fs.mkdirSync('public/icons', { recursive: true });
-const icon = (pad, r) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="' + r + '" fill="#D6F25C"/><g transform="translate(256 256) scale(' + pad + ') translate(-256 -256)" fill="#141413"><rect x="70" y="196" width="44" height="120" rx="20"/><rect x="126" y="150" width="56" height="212" rx="24"/><path d="M182 232h34v-26a40 40 0 0 1 80 0v26h34v48H182z"/><path d="M216 232v-30a40 40 0 0 1 80 0v30h-26v-28a14 14 0 0 0-28 0v28z"/><rect x="330" y="150" width="56" height="212" rx="24"/><rect x="398" y="196" width="44" height="120" rx="20"/></g></svg>');
+const icon = (pad, r) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="' + r + '" fill="#FF8F45"/><g transform="translate(256 256) scale(' + pad + ') translate(-256 -256)" fill="#141413"><rect x="70" y="196" width="44" height="120" rx="20"/><rect x="126" y="150" width="56" height="212" rx="24"/><path d="M182 232h34v-26a40 40 0 0 1 80 0v26h34v48H182z"/><path d="M216 232v-30a40 40 0 0 1 80 0v30h-26v-28a14 14 0 0 0-28 0v28z"/><rect x="330" y="150" width="56" height="212" rx="24"/><rect x="398" y="196" width="44" height="120" rx="20"/></g></svg>');
 await sharp(icon(1, 116)).resize(192).png().toFile('public/icons/icon-192.png');
 await sharp(icon(1, 116)).png().toFile('public/icons/icon-512.png');
 await sharp(icon(0.78, 0)).png().toFile('public/icons/mask-512.png');

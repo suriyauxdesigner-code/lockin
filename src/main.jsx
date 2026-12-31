@@ -35,7 +35,7 @@ function Boot({ slow }) { return <div class="boot"><div style="text-align:center
 function App() {
   const u = user.value, [slow, setSlow] = useState(false); rev.value;
   useEffect(() => { const t = setTimeout(() => setSlow(true), 7000); return () => clearTimeout(t); }, [u]);
-  useEffect(() => { applyTheme(); }, [me().theme]);
+  useEffect(() => { applyTheme(); }, [me().theme, me().accent]);
   const set = u && ready.value && !!(me().plan && me().plan.days);
   useEffect(() => { if (!set) return; const w = new URLSearchParams(location.search).get('go'); if (w) { history.replaceState({ d: 0 }, '', '/'); if (w === 'food') go('AddFood'); if (w === 'workout') { if (live.value) go('Player'); else if (nextUp()) go('Preview', { d: nextUp() }); } } }, [set]);
   if (u === undefined) return <Boot slow={slow} />;
