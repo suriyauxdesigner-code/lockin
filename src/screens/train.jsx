@@ -1,10 +1,11 @@
 import { signal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 import { all, one, put, del, iso, at, shift, pad, newId } from '../store.js';
-import { nextUp, plan, isTrainDay, setDay, trained, dayName, workouts, month, live, begin, advise, setsBy, setMe, n0, n1, ago, best, setText, usedLifts, plural, runs, topSet, editLive, makeItem } from '../logic.js';
+import { nextUp, plan, isTrainDay, setDay, trained, dayName, workouts, month, live, begin, advise, setsBy, setMe, n0, n1, ago, best, setText, usedLifts, plural, runs, topSet, editLive, makeItem, isToday, saveDay } from '../logic.js';
 import { go, sheet, swap, back, toast, buzz } from '../nav.jsx';
 import { Btn, IB, Icon, Badge, Chip, Chips, Seg, Row, Head, Page, Ex, Flip, Body, Muscle, Field, Stat, Note, Empty, Stepper, SheetHead, tap } from '../ui.jsx';
 import { EX, exercise, guide, hasGuide, img, groups, parts, words, partWord, cap, equip, sub, isTimed, isBody, swaps, GROUPS } from '../data/guides.js';
+import { MuscleRow, muscleOf, MUSCLES } from './muscle.jsx';
 import { PLANS, minutes } from '../data/plans.js';
 
 export const dayTitle = (p, d) => (/^Workout [A-F]$/.test(d.n) && p ? p.t.n + ', ' + d.n : d.n);
@@ -12,8 +13,9 @@ export function TrainTab() {
   const now = new Date(), [m, setM] = useState([now.getFullYear(), now.getMonth()]), [y, mo] = m, first = new Date(y, mo, 1).getDay(), len = new Date(y, mo + 1, 0).getDate(), ws = workouts(), by = {}; for (const w of ws) (by[w.date] = by[w.date] || []).push(w);
   const cells = [...Array(first).fill(0), ...Array.from({ length: len }, (_, i) => i + 1)], key = (d) => y + '-' + pad(mo + 1) + '-' + pad(d), count = ws.filter((w) => w.date.startsWith(y + '-' + pad(mo + 1))).length, d = nextUp(), p = plan(), mine = all('routine'), move = (n) => { const x = new Date(y, mo + n, 1); setM([x.getFullYear(), x.getMonth()]); };
   return <div class="pg"><header class="top main"><div><h1>Train</h1></div><IB i="search" label="Exercises" onClick={() => go('Library')} /><IB i="add" k="lime" label="Build a workout" onClick={() => go('Builder')} /></header><div class="scroll"><div class="stack">
+    <MuscleRow />
     <div class="card hero" style="padding:16px;gap:10px"><div class="fx" style="padding-left:4px"><div class="g"><h3>{month(y, mo)}</h3><small>{plural(count, 'workout')} done</small></div><IB i="left" k="hero" label="Previous month" onClick={() => move(-1)} /><IB i="right" k="hero" label="Next month" onClick={() => move(1)} /></div><div class="cal swapin" key={y * 12 + mo}>{'SMTWTFS'.split('').map((x, i) => <span key={i}>{x}</span>)}{cells.map((c, i) => { if (!c) return <i key={'e' + i} />; const s = key(c), did = by[s], t = iso(); return <button key={s} class={(s === t ? 'now ' : '') + (did ? 'did' : s >= t && isTrainDay(s) ? 'plan' : '')} disabled={!did} style={{ cursor: did ? 'pointer' : 'default' }} aria-label={c + (did ? ', trained' : '')} onClick={tap(() => go('Summary', { id: did[0].id }))}>{c}</button>; })}</div></div>
-    <Head t="My week" a="Edit" onA={() => go('MyWeek')} />{p && p.days.length ? <div class="card tight">{p.days.map((x) => { const s = shift(shift(iso(), -((at(iso()).getDay() + 6) % 7)), (x.wd + 6) % 7), did = trained(s); return <Row key={x.wd} pic={<span class={'wd' + (s === iso() ? ' on' : '')}>{dayName(s).slice(0, 3)}</span>} t={x.n} s={plural(x.items.length, 'exercise') + ' · ' + x.mins + ' min'} v={did ? <span style="color:var(--ok)"><Icon i="check" s={20} /></span> : s === iso() ? <Badge k="lime">Today</Badge> : null} onClick={() => go('Preview', { d: { ...x, tpl: p.tpl, run: p.run, di: x.wd } })} />; })}</div> : <Row i="add" t="Plan your week" s="Choose what to do on each day" onClick={() => go('MyWeek', { fresh: !p })} />}
+    <Head t="My week" a="Edit" onA={() => go('MyWeek')} />{p && p.days.length ? <div class="card tight">{p.days.map((x) => { const s = shift(shift(iso(), -((at(iso()).getDay() + 6) % 7)), (x.wd + 6) % 7), did = trained(s); return <Row key={x.wd} pic={<span class={'wd' + (s === iso() ? ' on' : '')}>{dayName(s).slice(0, 3)}</span>} t={x.n} s={plural(x.items.length, 'exercise') + ' · ' + x.mins + ' min'} v={did ? <span style="color:var(--ok)"><Icon i="check" s={20} /></span> : s === iso() ? <Badge k="lime">Today</Badge> : null} onClick={() => go('Preview', { d: s === iso() && d && d.on === s ? d : { ...x, tpl: p.tpl, run: p.run, di: x.wd } })} />; })}</div> : <Row i="add" t="Plan your week" s="Choose what to do on each day" onClick={() => go('MyWeek', { fresh: !p })} />}
     <Head t="My workouts" a={mine.length ? 'New' : null} onA={() => go('Builder')} />{mine.length ? mine.map((r) => <Row key={r.id} pic={<Ex id={r.data.items[0].ex} s={52} />} t={r.data.n} s={plural(r.data.items.length, 'exercise')} onClick={() => go('Preview', { d: { ...r.data, mine: r.id } })} />) : <Row i="add" t="Build your own" s="Pick exercises, sets and weights" onClick={() => go('Builder')} />}
     <Head t="Plans" a="See all" onA={() => go('Templates')} /><div class="two">{PLANS.filter((t) => !p || t.id !== p.tpl).slice(0, 2).map((t) => <button class="tile2" key={t.id} onClick={tap(() => go('Plan', { id: t.id }))}><img class="expic" src={'/ex/' + t.ph + '.webp'} alt="" /><span><b style="font-size:15px;line-height:20px">{t.n}</b><small>{t.min} to {t.max} days a week</small></span></button>)}</div>
     <Row i="history" t="Workout history" s={plural(ws.length, 'workout') + ' so far'} onClick={() => go('History')} /></div></div></div>;
@@ -22,7 +24,7 @@ export function TrainTab() {
 const mcards = (items) => { const o = {}; for (const i of items) for (const p of parts(exercise(i.ex).m)) o[p] = (o[p] || 0) + (Array.isArray(i.sets) ? i.sets.length : i.sets); return Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6); };
 const doneBy = () => { const o = {}, from = new Date(); from.setDate(from.getDate() - 7); for (const w of workouts()) if (w.date > iso(from)) for (const i of w.data.items) for (const p of parts(exercise(i.ex).m)) o[p] = (o[p] || 0) + i.sets.length; return o; };
 export function Preview({ d }) {
-  const [items, set] = useState(d ? d.items : []); const got = doneBy(), sets = items.reduce((a, x) => a + x.sets, 0), p = plan();
+  const [items, set_] = useState(d ? d.items : []), set = (l) => { set_(l); if (isToday(d)) saveDay(d, l); }; const got = doneBy(), sets = items.reduce((a, x) => a + x.sets, 0), p = plan();
   if (!d) return <Page title="Workout"><Empty i="dumbbell" t="No plan yet" s="Choose a plan to see your next workout." ><Btn z="m" onClick={() => swap('Templates')}>See plans</Btn></Empty></Page>;
   const start = () => { if (live.value) { toast('Finish the workout in progress first'); swap('Player'); return; } begin({ ...d, items }); swap('Player'); };
   return <Page title="Workout" action={d.mine ? <IB i="edit" label="Edit workout" onClick={() => swap('Builder', { id: d.mine })} /> : undefined} foot={<Btn k="lime" i="play" disabled={!items.length} onClick={start}>{live.value ? 'Go to the one in progress' : 'Start workout'}</Btn>}>
@@ -32,8 +34,8 @@ export function Preview({ d }) {
     {!d.mine && !workouts().length && <Note>These starting weights are light on purpose. Change any of them while you train.</Note>}</Page>;
 }
 export function SwapSheet({ ex, pick }) {
-  const l = swaps(ex), done = (id) => { pick(id); buzz([6, 30, 8]); back(); };
-  return <><SheetHead t="Swap for" s="These work the same main muscles" /><div class="scroll sbody" style="gap:0">{l.map((e) => <Row key={e.id} pic={<Ex id={e} />} t={e.n} s={equip(e) + ' · ' + words(e.m).slice(0, 2).join(', ')} onClick={() => done(e.id)} />)}<Btn k="ghost" i="search" onClick={() => swap('Library', { pick: (id) => pick(id) })}>Search all exercises</Btn></div></>;
+  const l = swaps(ex), mu = muscleOf(ex), done = (id) => { pick(id); buzz([6, 30, 8]); back(); };
+  return <><SheetHead t="Swap for" s="These work the same main muscles" /><div class="scroll sbody" style="gap:0">{l.map((e) => <Row key={e.id} pic={<Ex id={e} />} t={e.n} s={equip(e) + ' · ' + words(e.m).slice(0, 2).join(', ')} onClick={() => done(e.id)} />)}<div class="col gap8" style="padding-top:12px"><Btn k="ink" onClick={() => swap('MusclePage', { m: mu, not: ex, pick })}>See all for {MUSCLES.find((x) => x[0] === mu)[1].toLowerCase()}</Btn><Btn k="ghost" i="search" onClick={() => swap('Library', { pick: (id) => pick(id) })}>Search all exercises</Btn></div></div></>;
 }
 
 export function HowTo({ id }) {

@@ -57,3 +57,6 @@ h1{font:600 32px/38px 'Geist Variable';letter-spacing:-.03em}h2{font:600 24px/30
 .chips.wrap{flex-wrap:wrap;overflow:visible}.chips.wrap .chip{height:40px;padding:0 14px}
 .stack.full{min-height:100%;grid-template-rows:auto;align-content:start}.stack.full .wheelbox.tall{margin-top:max(0px,calc((100vh - 700px)/2))}.stack.full .tallbox{height:min(520px,calc(100vh - 330px));min-height:380px}
 .phys .body path:not(.on){fill:var(--bd2)}
+.mus{display:flex;gap:10px;overflow:auto hidden;margin:0 -20px;padding:2px 20px;scrollbar-width:none}.mus::-webkit-scrollbar{display:none}.mus button{flex:none;width:96px;display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 6px 12px;border-radius:20px;background:var(--card);transition:transform .35s var(--spring)}.mus button:active{transform:scale(.95)}.mus button.on{box-shadow:inset 0 0 0 2px var(--acc)}.mus b{font-size:14px;line-height:18px}.mus small{font-size:12px;line-height:16px;color:var(--t2);margin-top:-4px}
+.mrow{flex:1;min-width:0;text-align:left}.userow:disabled{opacity:.5}.sbody .userow{padding:8px 0}.swp{gap:6px;font-size:14px;font-weight:600}
+.chips.eqs{margin:0 -16px;padding:0 16px}.chips.eqs .chip{height:40px;padding:0 14px}

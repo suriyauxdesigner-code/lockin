@@ -32,8 +32,14 @@ export const workouts = () => all('workout').sort((a, b) => (a.data.start < b.da
 export const plan = () => { const p = me().plan; return p && p.days ? { ...p, week: p.days.map((d) => d.wd), t: { id: p.tpl, n: p.n, weeks: p.weeks, days: p.days } } : null; };
 const pos = (d) => (d + 6) % 7;
 // Each workout belongs to a weekday. This finds today's, or the next one coming up.
-export function nextUp() { const p = plan(); if (!p || !p.days.length) return null; const t = at(iso()).getDay(); for (let i = 0; i < 8; i++) { const wd = (t + i) % 7, d = p.days.find((x) => x.wd === wd); if (d && !(i === 0 && trained(iso()))) return { ...d, tpl: p.tpl, run: p.run, di: wd, on: shift(iso(), i) }; } return null; }
-export const setDay = (wd, w) => { const p = me().plan, days = p.days.filter((d) => d.wd !== wd); if (w) days.push({ ...w, wd }); setMe({ plan: { ...p, days: days.sort((a, b) => pos(a.wd) - pos(b.wd)) } }); };
+export function nextUp() { const p = plan(); if (!p || !p.days.length) return null; const t = at(iso()).getDay(); for (let i = 0; i < 8; i++) { const wd = (t + i) % 7, d = p.days.find((x) => x.wd === wd); if (d && !(i === 0 && trained(iso()))) return { ...d, ...(i === 0 ? tweaked(p, wd) : {}), tpl: p.tpl, run: p.run, di: wd, on: shift(iso(), i) }; } return null; }
+// A change made for today only. The weekly plan stays as it is.
+const tweaked = (p, wd) => { const t = me().tweak; return t && t.date === iso() && t.run === p.run && t.wd === wd ? { items: t.items, mins: t.mins || undefined } : {}; };
+export const isToday = (d) => { const p = plan(); return !!(d && p && !d.mine && d.run === p.run && d.di === at(iso()).getDay() && !trained(iso())); };
+export const saveDay = (d, items) => { const was = me().tweak || null; setMe({ tweak: { date: iso(), run: d.run, wd: d.di, items } }); return () => setMe({ tweak: was }); };
+// Changes today's weekday in the plan itself. Returns an undo.
+export const changeDay = (fn) => { const p = me().plan, wd = at(iso()).getDay(), was = p.days; setMe({ plan: { ...p, days: p.days.map((d) => (d.wd === wd ? { ...d, items: fn(d.items) } : d)) } }); return () => setMe({ plan: { ...me().plan, days: was } }); };
+export const setDay = (wd, w) => { const p = me().plan, days = p.days.filter((d) => d.wd !== wd), t = me().tweak; if (w) days.push({ ...w, wd }); setMe({ tweak: t && t.wd === wd ? null : t || null, plan: { ...p, days: days.sort((a, b) => pos(a.wd) - pos(b.wd)) } }); };
 export const isTrainDay = (s) => { const p = plan(); return !!p && s >= p.start && p.week.includes(at(s).getDay()); };
 export const weekNo = () => { const p = plan(); return p ? Math.min(p.t.weeks, Math.floor((at(iso()) - at(p.start)) / 6048e5) + 1) : 0; };
 export const trained = (s) => all('workout').some((w) => w.date === s);
