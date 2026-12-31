@@ -23,5 +23,7 @@ try {
   const web2 = await (await d.webView({ pkg: P }, { timeout: 60000 })).page(); await web2.waitForFunction(() => window.Capacitor, null, { timeout: 60000 }); const c2 = (m, o = {}) => web2.evaluate(([a, b]) => window.Capacitor.nativePromise('Lk', a, b), [m, o]); const s2 = await c2('since', { n: 0 }); ok('nothing lost', s2.items.length >= all.length, s2.items.length + ' readings'); await c2('stop'); await wait(2); ok('stops', !(await c2('ready')).on);
   await c2('rest', { at: Date.now() + 6000 }); sh('shell input keyevent 3'); await wait(11); ok('rest alarm', /Rest is over/.test(sh('shell dumpsys notification --noredact'))); shot('5-rest');
   sh('shell am start -W -n ' + P + '/.MainActivity --es go run'); await wait(4); shot('6-again');
+  // No connection: the app still has to open
+  sh('shell svc wifi disable'); sh('shell svc data disable'); await wait(5); sh('shell am force-stop ' + P); sh('shell am start -W -n ' + P + '/.MainActivity'); await wait(8); shot('7-offline'); const web3 = await (await d.webView({ pkg: P }, { timeout: 60000 })).page(); ok('opens without internet', (await web3.locator('.hello').count()) === 1, web3.url());
 } catch (e) { bad.push('stopped'); out.push(String(e.stack || e)); console.log(e); try { shot('error'); } catch { /* no screen */ } }
 fs.writeFileSync('shots/result.txt', out.join('\n') + '\n\n' + sh('logcat -d -t 6000').split('\n').filter((l) => /lockin|AndroidRuntime|Capacitor|FATAL/i.test(l)).slice(-250).join('\n')); process.exit(bad.length ? 1 : 0);
