@@ -20,10 +20,11 @@ import * as StepsS from './screens/steps.jsx';
 import * as Player from './screens/player.jsx';
 import * as Progress from './screens/progress.jsx';
 import * as Friends from './screens/together.jsx';
+import * as ColourS from './screens/colour.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...ColourS, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 

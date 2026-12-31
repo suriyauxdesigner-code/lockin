@@ -12,7 +12,7 @@ export function StepsCard({ s }) {
   if (native && today && p && p.sensor && !p.allowed) return <Row i="steps" t="Count my steps" s="Uses your phone’s step sensor. Tap to allow it" onClick={allow} />;
   if (!n && !today) return null;
   if (!n && !native && !anySteps()) return <Row i="steps" t="Steps" s={android ? 'Add them by hand, or get the Android app' : 'Add them by hand'} onClick={() => go('Steps')} />;
-  return <button class="card" style="gap:12px" onClick={tap(() => go('Steps'))}><div class="fx sb"><h3>Steps</h3><small>{n >= g ? 'Goal reached' : n0(g - n) + ' to go'}</small></div><div class="fx sb end"><p class="stat" style="padding:0;background:none"><b style="font-size:32px;line-height:36px;letter-spacing:-.03em"><Num v={n} /></b><em> / {n0(g)}</em></p><small>about {n1(stepKm(n))} km</small></div><Bar v={n / g} k="c" /></button>;
+  return <button class="card" style="gap:12px" onClick={tap(() => go('Steps'))}><div class="fx sb"><h3>Steps</h3><small>{n >= g ? 'Goal reached' : n0(g - n) + ' to go'}</small></div><div class="fx sb end"><p class="stat" style="padding:0;background:none"><b style="font-size:32px;line-height:36px;letter-spacing:-.03em"><Num v={n} /></b><em> / {n0(g)}</em></p><small>about {n1(stepKm(n))} km</small></div><Bar v={n / g} k="acc" /></button>;
 }
 export function Steps() {
   const w = lastDays(7), m = lastDays(30), g = goalOf(), [at, setAt] = useState(6), d = w[at], got = m.filter((x) => x.n > 0), wk = w.filter((x) => x.n > 0 && x.s !== iso()), hi = Math.max(g, ...w.map((x) => x.n)), best = got.reduce((a, x) => (!a || x.n > a.n ? x : a), null), p = stepsOn.value;

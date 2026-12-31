@@ -4,7 +4,7 @@ import { ago, long, mondayOf, n0, n1, plural, sel, short } from '../logic.js';
 import { go, sheet, swap, back, toast, buzz } from '../nav.jsx';
 import { Badge, Btn, Chips, Empty, Field, Head, IB, Icon, Line, Note, Num, Page, Row, Seg, SheetHead, Stat, Stepper, Switch, confetti, tap } from '../ui.jsx';
 import { KIND, bestRuns, begin, BESTS, dayPart, dist, drop, finish, gps, gpx, kcalOf, km, moves, moving, nowRate, onSplit, pace, paceOf, parts, pause, resume, splitsOf, time, track, unpack, unwatch, watch, TYPES, fast, rate, rateU, lap, kmh, distOf, kcalNow, setBelt, beltSplits } from '../run.js';
-import { accent } from '../theme.js';
+import { tone } from '../theme.js';
 import { APK, android, bars, call, check, native, openLink, phone, saveFile } from '../native.js';
 import { RouteMap } from './map.jsx';
 import { beep, useNow, wake } from './player.jsx';
@@ -122,8 +122,8 @@ export function Runs() {
 const W = 1080, H = 1350, INK = '#141413';
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = no; i.src = src; });
 async function paint(c, d, date, style, cut, photo) {
-  await Promise.all(['600 60px "Geist Variable"', '500 30px "Geist Variable"'].map((f) => document.fonts.load(f))); const x = c.getContext('2d'), F = (w, s) => { x.font = w + ' ' + s + 'px "Geist Variable", sans-serif'; }; let fg = '#fff', dim = '#9C9C96', route = path(d.pl, W - 160, 620, 30, cut).map((l) => l.map(([a, b]) => [a + 80, b + 190])), LIME = accent()[2], stroke = LIME, map = false; c.width = W; c.height = H;
-  x.fillStyle = style === 'lime' ? LIME : INK; x.fillRect(0, 0, W, H); if (style === 'lime') { fg = INK; dim = '#141413b8'; stroke = INK; }
+  await Promise.all(['600 60px "Geist Variable"', '500 30px "Geist Variable"'].map((f) => document.fonts.load(f))); const x = c.getContext('2d'), F = (w, s) => { x.font = w + ' ' + s + 'px "Geist Variable", sans-serif'; }; let fg = '#fff', dim = '#9C9C96', route = path(d.pl, W - 160, 620, 30, cut).map((l) => l.map(([a, b]) => [a + 80, b + 190])), T = tone(), LIME = T.D.c, FILL = T.nearL ? '#F5F5F3' : T.L.c, ON = T.nearL ? INK : T.L.o, stroke = LIME, map = false; c.width = W; c.height = H;
+  x.fillStyle = style === 'lime' ? FILL : INK; x.fillRect(0, 0, W, H); if (style === 'lime') { fg = ON; dim = ON + 'B8'; stroke = ON; }
   if (style === 'photo' && photo) { const k = Math.max(W / photo.width, H / photo.height); x.drawImage(photo, (W - photo.width * k) / 2, (H - photo.height * k) / 2, photo.width * k, photo.height * k); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0009'); g.addColorStop(0.35, '#0003'); g.addColorStop(1, '#000d'); x.fillStyle = g; x.fillRect(0, 0, W, H); dim = '#ffffffc0'; }
   if (style === 'map' && d.pl.length) {
     let ls = d.pl.map(unpack); if (cut) ls = trim(ls, cut); const f = ls.flat(), MH = 850; if (f.length > 1) {
@@ -144,7 +144,7 @@ export function RunShare({ id }) {
   const send = async () => { const f = file.current; if (!f) return; if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== 'AbortError') saveIt(); } } else saveIt(); };
   const choose = (s) => { if (s === 'photo' && !photo) { pick.current.click(); return; } setStyle(s); };
   return <Page title="Share" foot={<><IB i="download" k="sunk big" label="Save the picture" disabled={busy} onClick={saveIt} /><Btn k="lime" i="share" disabled={busy} onClick={send}>{busy ? 'Making your picture' : 'Share'}</Btn></>}><canvas ref={c} class={'shot' + (busy ? ' busy' : '')} width="1080" height="1350" role="img" aria-label={'Picture of ' + x.data.n} />
-    <Chips fit list={[['dark', 'Dark'], ['lime', accent()[1]], ...(has ? [['map', 'Map']] : []), ['photo', 'Photo']]} v={style} set={choose} />{style === 'photo' && <Btn k="line" z="m" i="image" onClick={() => pick.current.click()}>Choose another photo</Btn>}
+    <Chips fit list={[['dark', 'Dark'], ['lime', tone().nearL ? 'Light' : 'Colour'], ...(has ? [['map', 'Map']] : []), ['photo', 'Photo']]} v={style} set={choose} />{style === 'photo' && <Btn k="line" z="m" i="image" onClick={() => pick.current.click()}>Choose another photo</Btn>}
     {has && <div class="card tight"><div class="fx" style="padding:12px 0"><span class="g"><b style="font-size:15px">Hide start and finish</b><small style="display:block">Leaves out the ends of your route, so it doesn’t show where you live</small></span><Switch on={hide} set={setHide} label="Hide start and finish" /></div></div>}
     <input ref={pick} type="file" accept="image/*" hidden onChange={(e) => { const f = e.currentTarget.files[0]; e.currentTarget.value = ''; if (!f) return; const u = URL.createObjectURL(f); load(u).then((i) => { setPhoto(i); setStyle('photo'); }).catch(() => toast('Couldn’t open that photo')).finally(() => URL.revokeObjectURL(u)); }} /></Page>;
 }

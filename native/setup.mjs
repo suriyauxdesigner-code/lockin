@@ -24,10 +24,10 @@ edit(R + 'values/strings.xml', ['</resources>', '    <string name="go_workout">W
 
 // Icons and the opening screen
 const src = '../public/icons/mask-512.png'; for (const [d, s] of [['mdpi', 48], ['hdpi', 72], ['xhdpi', 96], ['xxhdpi', 144], ['xxxhdpi', 192]]) { const o = R + 'mipmap-' + d + '/'; await sharp(src).resize(Math.round(s * 2.25)).png().toFile(o + 'ic_launcher_foreground.png'); const r = Buffer.from(`<svg width="${s}" height="${s}"><circle cx="${s / 2}" cy="${s / 2}" r="${s / 2}"/></svg>`); await sharp(src).resize(s).composite([{ input: r, blend: 'dest-in' }]).png().toFile(o + 'ic_launcher.png'); fs.copyFileSync(o + 'ic_launcher.png', o + 'ic_launcher_round.png'); }
-edit(R + 'values/ic_launcher_background.xml', ['#FFFFFF', '#FF8F45']);
+edit(R + 'values/ic_launcher_background.xml', ['#FFFFFF', '#141413']);
 write(R + 'drawable/ic_note.xml', '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24"><path android:fillColor="#FFFFFFFF" android:pathData="M6,6h3v12h-3zM2.5,9h2.5v6h-2.5zM15,6h3v12h-3zM19,9h2.5v6h-2.5zM9.5,10.75h5v2.5h-5z" /></vector>\n');
-edit(R + 'values/styles.xml', ['<item name="android:background">@drawable/splash</item>', '<item name="windowSplashScreenBackground">#FF8F45</item>\n        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>']);
-write(R + 'values/colors.xml', '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="colorPrimary">#FF8F45</color><color name="colorPrimaryDark">#141413</color><color name="colorAccent">#FF7F2E</color></resources>\n');
+edit(R + 'values/styles.xml', ['<item name="android:background">@drawable/splash</item>', '<item name="windowSplashScreenBackground">#141413</item>\n        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>\n        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>']);
+write(R + 'values/colors.xml', '<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="colorPrimary">#141413</color><color name="colorPrimaryDark">#141413</color><color name="colorAccent">#141413</color></resources>\n');
 
 // Version and signing. The same key every time, so a new version installs over the old one.
 const n = +process.env.BUILD || 1; edit('android/variables.gradle', ['minSdkVersion = 23', 'minSdkVersion = 26']);

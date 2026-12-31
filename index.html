@@ -12,7 +12,7 @@
     <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple.png" />
     <script>
-      try { var t = localStorage.getItem('lk-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; var a = JSON.parse(localStorage.getItem('lk-accent')); if (a && a.c) { document.documentElement.style.setProperty('--lime', a.c); document.documentElement.style.setProperty('--acc', a.a); } } catch (e) {}
+      try { var t = localStorage.getItem('lk-theme') || 'light'; if (t === 'auto') t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; var a = JSON.parse(localStorage.getItem('lk-tone')) || { near: true, v: {} }, e = document.documentElement; for (var x in a.v) e.style.setProperty(x, a.v[x]); if (a.near) e.classList.add('near'); } catch (e) {}
     </script>
   </head>
   <body>
