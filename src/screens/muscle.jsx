@@ -1,10 +1,11 @@
 import { signal } from '@preact/signals';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { at, iso } from '../store.js';
-import { nextUp, live, begin, editLive, makeItem, best, runs, setText, topSet, plural, changeDay, saveDay, dayName } from '../logic.js';
+import { nextUp, live, editLive, makeItem, best, runs, setText, topSet, plural, changeDay, saveDay, dayName } from '../logic.js';
 import { go, sheet, swap, back, toast, buzz } from '../nav.jsx';
 import { Badge, Btn, Empty, Ex, Head, IB, Icon, Muscle, Page, Seg, SheetHead, tap } from '../ui.jsx';
 import { EX, exercise, hasGuide, parts, equip, isTimed } from '../data/guides.js';
+import { startWorkout } from './routine.jsx';
 
 // Muscle groups the way people say them in a gym.
 export const MUSCLES = [['chest', 'Chest', ['chest']], ['back', 'Back', ['upper-back']], ['shoulders', 'Shoulders', ['deltoids']], ['biceps', 'Biceps', ['biceps']], ['triceps', 'Triceps', ['triceps']], ['core', 'Core', ['abs', 'obliques']], ['quads', 'Quads', ['quadriceps']], ['hamstrings', 'Hamstrings', ['hamstring']], ['glutes', 'Glutes', ['gluteal']], ['calves', 'Calves', ['calves', 'tibialis']], ['traps', 'Traps', ['trapezius']], ['forearms', 'Forearms', ['forearm']], ['lowerback', 'Lower back', ['lower-back']], ['thighs', 'Inner thighs', ['adductors']]];
@@ -57,7 +58,7 @@ export function UseSheet({ id, m }) {
     say('Swapped', () => undo.reverse().forEach((f) => f()));
   };
   const plus = () => {
-    if (!t) { begin({ n: M[1] + ' workout', items: [fit(id, 3, 10)] }); buzz([6, 30, 8]); swap('Player'); return; }
+    if (!t) { buzz([6, 30, 8]); startWorkout({ n: M[1] + ' workout', items: [fit(id, 3, 10)] }, swap); return; }
     const undo = [];
     if (t.live) { const was = live.value; undo.push(() => { if (live.value && live.value.start === was.start) editLive((x) => { x.items = was.items; x.at = was.at; }); }); editLive((x) => { x.items.push(makeItem(fit(id, 3, 10))); }); } else undo.push(saveDay(t.d, [...t.items, fit(id, 3, 10)]));
     if (every) undo.push(changeDay((items) => (items.some((i) => i.ex === id) ? items : [...items, fit(id, 3, 10)])));

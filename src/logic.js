@@ -68,13 +68,13 @@ export const live = signal(kept('lk-live'));
 export const setLive = (x) => { live.value = x; keep('lk-live', x); };
 export const editLive = (fn) => { const x = structuredClone(live.value); fn(x); setLive(x); };
 export const makeItem = (i) => { const a = advise(i); return { ex: i.ex, goal: i.reps, sets: Array.from({ length: i.sets }, () => ({ kg: a.kg, reps: a.reps, done: false })) }; };
-export const begin = (d) => setLive({ n: d.n, tpl: d.tpl || null, run: d.run || null, di: d.di ?? null, start: Date.now(), at: 0, items: d.items.map(makeItem) });
+export const begin = (d) => setLive({ n: d.n, tpl: d.tpl || null, run: d.run || null, di: d.di ?? null, warm: !!d.warm, start: Date.now(), at: 0, items: d.items.map(makeItem) });
 export function finish() {
   const l = live.value, items = l.items.map((i) => ({ ex: i.ex, sets: i.sets.filter((s) => s.done).map(({ kg, reps }) => ({ kg, reps })) })).filter((i) => i.sets.length);
   if (!items.length) { setLive(null); return null; }
   const bests = []; for (const i of items) { const e = exercise(i.ex), was = best(i.ex), t = topSet(i.sets); if (was && !isTimed(e) && (t.kg > was.kg || (t.kg === was.kg && t.reps > was.reps))) bests.push({ ex: i.ex, kg: t.kg, reps: t.reps, from: was.kg }); }
   const vol = Math.round(items.reduce((s, i) => (isTimed(exercise(i.ex)) ? s : s + i.sets.reduce((a, x) => a + x.kg * x.reps, 0)), 0)), id = newId();
-  put('workout', id, { n: l.n, tpl: l.tpl, run: l.run, di: l.di, start: l.start, secs: Math.min(Math.round((Date.now() - l.start) / 1000), 4 * 3600), items, vol, bests }, iso(new Date(l.start)));
+  put('workout', id, { n: l.n, tpl: l.tpl, run: l.run, di: l.di, start: l.start, secs: Math.min(Math.round((Date.now() - l.start) / 1000), 4 * 3600), items, vol, bests, ...(l.warm ? { warm: true } : {}) }, iso(new Date(l.start)));
   setLive(null); return id;
 }
 

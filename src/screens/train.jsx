@@ -6,6 +6,7 @@ import { go, sheet, swap, back, toast, buzz } from '../nav.jsx';
 import { Btn, IB, Icon, Badge, Chip, Chips, Seg, Row, Head, Page, Ex, Flip, Body, Muscle, Field, Stat, Note, Empty, Stepper, SheetHead, tap } from '../ui.jsx';
 import { EX, exercise, guide, hasGuide, img, groups, parts, words, partWord, cap, equip, sub, isTimed, isBody, swaps, GROUPS } from '../data/guides.js';
 import { MuscleRow, muscleOf, MUSCLES } from './muscle.jsx';
+import { startWorkout, warmInfo, coolInfo } from './routine.jsx';
 import { PLANS, minutes } from '../data/plans.js';
 
 export const dayTitle = (p, d) => (/^Workout [A-F]$/.test(d.n) && p ? p.t.n + ', ' + d.n : d.n);
@@ -26,11 +27,13 @@ const doneBy = () => { const o = {}, from = new Date(); from.setDate(from.getDat
 export function Preview({ d }) {
   const [items, set_] = useState(d ? d.items : []), set = (l) => { set_(l); if (isToday(d)) saveDay(d, l); }; const got = doneBy(), sets = items.reduce((a, x) => a + x.sets, 0), p = plan();
   if (!d) return <Page title="Workout"><Empty i="dumbbell" t="No plan yet" s="Choose a plan to see your next workout." ><Btn z="m" onClick={() => swap('Templates')}>See plans</Btn></Empty></Page>;
-  const start = () => { if (live.value) { toast('Finish the workout in progress first'); swap('Player'); return; } begin({ ...d, items }); swap('Player'); };
+  const start = () => { if (live.value) { toast('Finish the workout in progress first'); swap('Player'); return; } startWorkout({ ...d, items }, swap); };
   return <Page title="Workout" action={d.mine ? <IB i="edit" label="Edit workout" onClick={() => swap('Builder', { id: d.mine })} /> : undefined} foot={<Btn k="lime" i="play" disabled={!items.length} onClick={start}>{live.value ? 'Go to the one in progress' : 'Start workout'}</Btn>}>
     <div class="col"><h1>{d.tpl && p ? dayTitle(p, d) : d.n}</h1><p class="dim fx" style="gap:16px"><span class="fx" style="gap:6px"><Icon i="clock" s={18} />{d.mins || minutes(items)} min</span><span class="fx" style="gap:6px"><Icon i="dumbbell" s={18} />{plural(sets, 'set')}</span></p></div>
     <div class="mcards">{mcards(items).map(([k, n]) => { const a = Math.min(18, got[k] || 0), b = Math.min(18 - a, n); return <div class="mcard" key={k}><Muscle part={k} s={72} /><div><h3>{cap(partWord(k))}</h3><small>+{plural(n, 'set')} today</small></div><div class="dots">{Array.from({ length: 18 }, (_, i) => <i key={i} class={i < a ? 'd' : i < a + b ? 'n' : ''} style={{ '--k': i - a }} />)}</div></div>; })}</div><small style="font-size:12px;line-height:16px">Dark dots are sets from the last 7 days. Lime dots are what this workout adds.</small>
+    {items.length > 0 && <Row i="fire" t="Warm-up" s={warmInfo(items)} onClick={() => go('Routine', { kind: 'warm', items })} />}
     <div class="col gap8">{items.map((x, k) => { const e = exercise(x.ex), a = advise(x); return <div class="row pics" key={x.ex + k} onClick={() => go('HowTo', { id: x.ex })}><Ex id={x.ex} /><button class="tx" onClick={(v) => { v.stopPropagation(); buzz(6); go('HowTo', { id: x.ex }); }}><b>{e.n}</b><small>{x.sets} × {a.reps}{isTimed(e) ? ' s' : ''}{a.kg ? ' · ' + n1(a.kg) + ' kg' : ''}</small></button>{a.up > 0 && <Badge k="ok" i="up">{n1(a.up)} kg</Badge>}<IB i="swap" k="sunk" label={'Swap ' + e.n} onClick={(v) => { v.stopPropagation(); sheet('SwapSheet', { ex: x.ex, pick: (id) => set(items.map((z, i) => (i === k ? { ...z, ex: id, kg: 0 } : z))) }); }} /></div>; })}</div>
+    {items.length > 0 && <Row i="run" t="Stretch after" s={coolInfo(items)} onClick={() => go('Routine', { kind: 'cool', items })} />}
     {!d.mine && !workouts().length && <Note>These starting weights are light on purpose. Change any of them while you train.</Note>}</Page>;
 }
 export function SwapSheet({ ex, pick }) {
