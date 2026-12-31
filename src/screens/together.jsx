@@ -14,7 +14,7 @@ const line = (w) => ago(w.date) + ', ' + Math.max(1, Math.round(w.data.secs / 60
 const Dots = ({ n, of }) => <span style="display:flex;gap:5px" aria-label={n + ' of ' + of}>{Array.from({ length: Math.min(6, Math.max(of, n)) }, (_, i) => <i key={i} style={{ width: '12px', height: '12px', borderRadius: '50%', background: i < n ? 'var(--data)' : 'var(--track)' }} />)}</span>;
 
 export function TogetherTab() {
-  const [err, setErr] = useState(false), l = pals.value, mine = inWeek(workouts()), goal = plan() ? plan().week.length : 3; useEffect(() => { loadPals().then(() => setErr(false)).catch(() => setErr(true)); }, []);
+  const [err, setErr] = useState(false), l = pals.value, mine = inWeek(workouts()), goal = plan() ? Math.floor(plan().per) : 3; useEffect(() => { loadPals().then(() => setErr(false)).catch(() => setErr(true)); }, []);
   const team = [{ n: 'You', id: 'me', k: mine, g: goal, last: workouts()[0] }, ...l.filter((p) => p.gives.workouts).map((p) => ({ n: p.name, id: p.id, k: inWeek(p.workouts), g: 3, last: p.workouts[0], p }))], sum = team.reduce((a, t) => a + Math.min(t.k, t.g), 0), of = team.reduce((a, t) => a + t.g, 0);
   const feed = l.flatMap((p, i) => p.workouts.map((w) => ({ p, w, i }))).sort((a, b) => b.w.data.start - a.w.data.start).slice(0, 12), got = Object.entries(cheers.value).map(([id, who]) => ({ w: all('workout').find((x) => x.id === id), who })).filter((x) => x.w).sort((a, b) => b.w.data.start - a.w.data.start).slice(0, 2);
   return <div class="pg"><header class="top main"><div><h1>Together</h1></div>{l.length > 0 && <IB i="settings" label="What you share" onClick={() => go('Sharing')} />}<IB i="add" k="lime" label="Invite a friend" onClick={() => go('Invite')} /></header><div class="scroll"><div class="stack">

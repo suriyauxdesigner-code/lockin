@@ -36,6 +36,8 @@ export const PLANS = [
 ];
 export const planOf = (id) => PLANS.find((p) => p.id === id);
 export const WEEKS = { 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6], 7: [0, 1, 2, 3, 4, 5, 6] };
+// How many different workouts take turns when you train every other day.
+export const TURNS = { full: 4, upper: 4, ppl: 6, part: 6, home: 4, none: 4 };
 export const minutes = (items) => Math.round((items.reduce((a, x) => a + x.sets, 0) * 2.9 + 6) / 5) * 5;
 // Sets and reps follow the goals, experience and how often you train.
 function tune(items, { goals = ['muscle'], level = 'new', days = 3 }, full) {

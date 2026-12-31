@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { at, iso } from '../store.js';
-import { nextUp, live, editLive, makeItem, best, runs, setText, topSet, plural, changeDay, saveDay, dayName } from '../logic.js';
+import { nextUp, live, editLive, makeItem, best, runs, setText, topSet, plural, changeDay, saveDay, slotNow, slotName } from '../logic.js';
 import { go, sheet, swap, back, toast, buzz } from '../nav.jsx';
 import { Badge, Btn, Empty, Ex, Head, IB, Icon, Muscle, Page, Seg, SheetHead, tap } from '../ui.jsx';
 import { EX, exercise, hasGuide, parts, equip, isTimed } from '../data/guides.js';
@@ -45,7 +45,7 @@ export function MusclePage({ m: m0, pick, not }) {
 }
 
 export function UseSheet({ id, m }) {
-  const t = today(), e = exercise(id), M = MUSCLES.find((x) => x[0] === m), same = (i) => hits(exercise(i.ex), M), [forever, setF] = useState('day'), [more, setMore] = useState(false), dn = dayName(iso()), planned = t && (t.live ? live.value.di === at(iso()).getDay() && !!live.value.run : !!t.d);
+  const t = today(), e = exercise(id), M = MUSCLES.find((x) => x[0] === m), same = (i) => hits(exercise(i.ex), M), [forever, setF] = useState('day'), [more, setMore] = useState(false), [key] = useState(slotNow), dn = key != null ? slotName(key) : '', planned = !!t && key != null;
   const l = t ? t.items.map((i, k) => ({ i, k })).sort((a, b) => (same(b.i) ? 1 : 0) - (same(a.i) ? 1 : 0)) : [], near = l.filter((x) => same(x.i)), show = near.length && !more ? near : l, every = planned && forever === 'week';
   const say = (x, undo) => { buzz([6, 30, 8]); back(); toast(x + (every ? ' every ' + dn : t && t.live ? '' : ' for today'), 'Undo', undo); };
   const replace = (k, old) => {
@@ -54,14 +54,14 @@ export function UseSheet({ id, m }) {
       // Sets already done stay in the log under the old exercise.
       editLive((x) => { const o = x.items[k], done = o.sets.filter((s) => s.done), left = o.sets.length - done.length || 1, n = makeItem(fit(id, done.length ? left : o.sets.length, o.goal, o.ex)); if (done.length) { x.items.splice(k, 1, { ...o, sets: done }, n); x.at = k + 1; } else { x.items[k] = n; x.at = k; } x.restEnd = 0; }); }
     else undo.push(saveDay(t.d, t.items.map((i, j) => (j === k ? fit(id, i.sets, i.reps, i.ex) : i))));
-    if (every) undo.push(changeDay((items) => items.map((i) => (i.ex === old ? fit(id, i.sets, i.reps, i.ex) : i))));
+    if (every) undo.push(changeDay((items) => items.map((i) => (i.ex === old ? fit(id, i.sets, i.reps, i.ex) : i)), key));
     say('Swapped', () => undo.reverse().forEach((f) => f()));
   };
   const plus = () => {
     if (!t) { buzz([6, 30, 8]); startWorkout({ n: M[1] + ' workout', items: [fit(id, 3, 10)] }, swap); return; }
     const undo = [];
     if (t.live) { const was = live.value; undo.push(() => { if (live.value && live.value.start === was.start) editLive((x) => { x.items = was.items; x.at = was.at; }); }); editLive((x) => { x.items.push(makeItem(fit(id, 3, 10))); }); } else undo.push(saveDay(t.d, [...t.items, fit(id, 3, 10)]));
-    if (every) undo.push(changeDay((items) => (items.some((i) => i.ex === id) ? items : [...items, fit(id, 3, 10)])));
+    if (every) undo.push(changeDay((items) => (items.some((i) => i.ex === id) ? items : [...items, fit(id, 3, 10)]), key));
     say('Added', () => undo.reverse().forEach((f) => f()));
   };
   return <><SheetHead t={e.n} s={t ? 'Swap it into ' + (t.live ? 'the workout in progress' : 'today’s workout') : 'No workout planned for today'} /><div class="scroll sbody">

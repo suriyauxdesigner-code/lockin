@@ -23,24 +23,41 @@ export const isLb = () => (me().units || {}).w === 'lb';
 export const wUnit = () => (isLb() ? 'lb' : 'kg');
 export const wNum = (kg) => Math.round(kg * (isLb() ? LB : 1) * 10) / 10;
 // Everything the target formula needs, from the profile and the latest weight.
-export const bodyNow = () => { const m = me(), w = weights(), l = w[w.length - 1], left = m.goalDate ? Math.max(1, Math.round((at(m.goalDate) - at(iso())) / 6048e5)) : m.weeks; return { goals: m.goals, sex: m.sex, age: m.age, height: m.height, weight: l ? l.data.kg : 65, goalKg: m.goalKg, weeks: left, activity: m.activity, days: plan() ? plan().week.length : 3 }; };
+export const bodyNow = () => { const m = me(), w = weights(), l = w[w.length - 1], left = m.goalDate ? Math.max(1, Math.round((at(m.goalDate) - at(iso())) / 6048e5)) : m.weeks; return { goals: m.goals, sex: m.sex, age: m.age, height: m.height, weight: l ? l.data.kg : 65, goalKg: m.goalKg, weeks: left, activity: m.activity, days: plan() ? plan().per : 3 }; };
 export const aim = () => targetsFor(bodyNow());
 export const refresh = () => { const m = me(); if (m.manual || !m.height || !m.goals) return 0; const t = aim(), was = targets().kcal; setMe({ targets: { kcal: t.kcal, p: t.p, c: t.c, f: t.f, water: t.water } }); return t.kcal - was; };
 
 // Workouts
 export const workouts = () => all('workout').sort((a, b) => (a.data.start < b.data.start ? 1 : -1));
-export const plan = () => { const p = me().plan; return p && p.days ? { ...p, week: p.days.map((d) => d.wd), t: { id: p.tpl, n: p.n, weeks: p.weeks, days: p.days } } : null; };
+export const plan = () => { const p = me().plan; return p && p.days ? { ...p, week: p.days.map((d) => d.wd), per: p.roll ? 7 / p.roll.gap : p.days.length, often: p.roll ? 'Every other day' : plural(p.days.length, 'day') + ' a week', t: { id: p.tpl, n: p.n, weeks: p.weeks, days: p.days } } : null; };
 const pos = (d) => (d + 6) % 7;
+// Every other day: the workouts take turns, so wd is a place in the line instead of a weekday.
+// The next one is due two days after the last. If that day has passed, it waits for you.
+function turn(p) {
+  const l = workouts().find((w) => w.data.run === p.run && w.date >= p.roll.from && p.days.some((d) => d.wd === w.data.di)), t = iso(), n = p.days.length;
+  const i = l ? (p.days.findIndex((d) => d.wd === l.data.di) + 1) % n : (p.roll.first || 0) % n; let on = l ? shift(l.date, p.roll.gap) : p.roll.from;
+  if (on < t) on = t; if (on === t && trained(t)) on = shift(t, 1); return { i, on };
+}
+// The next n sessions of the rotation, with their dates.
+export const coming = (n, p = plan()) => { if (!p || !p.roll || !p.days.length) return []; const { i, on } = turn(p); return Array.from({ length: n }, (_, k) => { const x = (i + k) % p.days.length, s = shift(on, k * p.roll.gap), d = p.days[x]; return { ...d, ...(s === iso() ? tweaked(p, d.wd) : {}), tpl: p.tpl, run: p.run, di: d.wd, on: s, i: x }; }); };
+// The first sensible day to start on: two days after the last workout, or today.
+export const freeDay = () => { const l = workouts()[0], s = l ? shift(l.date, 2) : iso(); return s < iso() ? iso() : s; };
+export const rolling = (days, from, first = 0) => ({ days: days.map((d, i) => ({ n: d.n, items: d.items, mins: d.mins, wd: i })), roll: { gap: 2, from, first } });
+// Moves the next workout of the rotation to another day. The rest follow from there.
+export const moveNext = (s) => { const p = plan(), { i } = turn(p); setMe({ tweak: null, plan: { ...me().plan, roll: { ...p.roll, from: s, first: i } } }); };
+export const slotName = (wd) => { const p = plan(), d = p && p.days.find((x) => x.wd === wd); return p && p.roll ? (d ? d.n : 'New workout') : DAY[wd]; };
+// Which planned workout is being done: the one in progress, or today's.
+export const slotNow = () => { const p = plan(), l = live.value; if (!p) return null; if (l) return l.run === p.run && p.days.some((d) => d.wd === l.di) ? l.di : null; const d = nextUp(); return d && d.on === iso() ? d.di : null; };
 // Each workout belongs to a weekday. This finds today's, or the next one coming up.
-export function nextUp() { const p = plan(); if (!p || !p.days.length) return null; const t = at(iso()).getDay(); for (let i = 0; i < 8; i++) { const wd = (t + i) % 7, d = p.days.find((x) => x.wd === wd); if (d && !(i === 0 && trained(iso()))) return { ...d, ...(i === 0 ? tweaked(p, wd) : {}), tpl: p.tpl, run: p.run, di: wd, on: shift(iso(), i) }; } return null; }
+export function nextUp() { const p = plan(); if (!p || !p.days.length) return null; if (p.roll) { const { i, on } = turn(p), d = p.days[i]; return { ...d, ...(on === iso() ? tweaked(p, d.wd) : {}), tpl: p.tpl, run: p.run, di: d.wd, on }; } const t = at(iso()).getDay(); for (let i = 0; i < 8; i++) { const wd = (t + i) % 7, d = p.days.find((x) => x.wd === wd); if (d && !(i === 0 && trained(iso()))) return { ...d, ...(i === 0 ? tweaked(p, wd) : {}), tpl: p.tpl, run: p.run, di: wd, on: shift(iso(), i) }; } return null; }
 // A change made for today only. The weekly plan stays as it is.
 const tweaked = (p, wd) => { const t = me().tweak; return t && t.date === iso() && t.run === p.run && t.wd === wd ? { items: t.items, mins: t.mins || undefined } : {}; };
-export const isToday = (d) => { const p = plan(); return !!(d && p && !d.mine && d.run === p.run && d.di === at(iso()).getDay() && !trained(iso())); };
+export const isToday = (d) => { const n = nextUp(); return !!(d && n && !d.mine && d.run === n.run && d.di === n.di && n.on === iso()); };
 export const saveDay = (d, items) => { const was = me().tweak || null; setMe({ tweak: { date: iso(), run: d.run, wd: d.di, items } }); return () => setMe({ tweak: was }); };
-// Changes today's weekday in the plan itself. Returns an undo.
-export const changeDay = (fn) => { const p = me().plan, wd = at(iso()).getDay(), was = p.days; setMe({ plan: { ...p, days: p.days.map((d) => (d.wd === wd ? { ...d, items: fn(d.items) } : d)) } }); return () => setMe({ plan: { ...me().plan, days: was } }); };
-export const setDay = (wd, w) => { const p = me().plan, days = p.days.filter((d) => d.wd !== wd), t = me().tweak; if (w) days.push({ ...w, wd }); setMe({ tweak: t && t.wd === wd ? null : t || null, plan: { ...p, days: days.sort((a, b) => pos(a.wd) - pos(b.wd)) } }); };
-export const isTrainDay = (s) => { const p = plan(); return !!p && s >= p.start && p.week.includes(at(s).getDay()); };
+// Changes one workout in the plan itself. Returns an undo.
+export const changeDay = (fn, wd) => { const p = me().plan, was = p.days; setMe({ plan: { ...p, days: p.days.map((d) => (d.wd === wd ? { ...d, items: fn(d.items) } : d)) } }); return () => setMe({ plan: { ...me().plan, days: was } }); };
+export const setDay = (wd, w) => { const p = me().plan, days = p.days.filter((d) => d.wd !== wd), t = me().tweak; if (w) days.push({ ...w, wd }); setMe({ tweak: t && t.wd === wd ? null : t || null, plan: { ...p, days: days.sort((a, b) => (p.roll ? a.wd - b.wd : pos(a.wd) - pos(b.wd))) } }); };
+export const isTrainDay = (s) => { const p = plan(); if (p && p.roll) { if (!p.days.length) return false; const { on } = turn(p); return s >= on && Math.round((at(s) - at(on)) / 864e5) % p.roll.gap === 0; } return !!p && s >= p.start && p.week.includes(at(s).getDay()); };
 export const weekNo = () => { const p = plan(); return p ? Math.min(p.t.weeks, Math.floor((at(iso()) - at(p.start)) / 6048e5) + 1) : 0; };
 export const trained = (s) => all('workout').some((w) => w.date === s);
 export const mondayOf = (s) => shift(s, -((at(s).getDay() + 6) % 7));
