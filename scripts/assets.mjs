@@ -97,6 +97,10 @@ const body = {};
 for (const [k, f] of [['front', 'bodyFront'], ['back', 'bodyBack']]) body[k] = need(path.join(root, 'dist/assets', f + '.js'))[f].map((q) => [q.slug, Object.values(q.path).flat().join('')]);
 fs.writeFileSync(gen + '/body.json', JSON.stringify(body));
 
+// The label reader: small text-reading models that run on the phone (see src/reader.worker.js)
+fs.mkdirSync('public/ocr', { recursive: true }); const ocr = 'node_modules/@gutenye/ocr-models/assets/';
+for (const [a, b] of [[ocr + 'ch_PP-OCRv4_det_infer.onnx', 'find.onnx'], [ocr + 'ch_PP-OCRv4_rec_infer.onnx', 'read.onnx'], [ocr + 'ppocr_keys_v1.txt', 'keys.txt'], ['node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm', 'ort.wasm']]) fs.copyFileSync(a, 'public/ocr/' + b);
+
 fs.mkdirSync('public/icons', { recursive: true });
 const icon = (pad, r) => Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="' + r + '" fill="#141413"/><g transform="translate(256 256) scale(' + pad + ') translate(-256 -256)" fill="#FFFFFF"><rect x="70" y="196" width="44" height="120" rx="20"/><rect x="126" y="150" width="56" height="212" rx="24"/><path d="M182 232h34v-26a40 40 0 0 1 80 0v26h34v48H182z"/><path d="M216 232v-30a40 40 0 0 1 80 0v30h-26v-28a14 14 0 0 0-28 0v28z"/><rect x="330" y="150" width="56" height="212" rx="24"/><rect x="398" y="196" width="44" height="120" rx="20"/></g></svg>');
 await sharp(icon(1, 116)).resize(192).png().toFile('public/icons/icon-192.png');

@@ -1,6 +1,6 @@
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!assets/|ex/|food/|icons/|sw.js|manifest.webmanifest).*)", "destination": "/index.html" }],
+  "rewrites": [{ "source": "/((?!assets/|ex/|food/|icons/|ocr/|sw.js|manifest.webmanifest).*)", "destination": "/index.html" }],
   "headers": [
     { "source": "/(ex|food)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
     { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }

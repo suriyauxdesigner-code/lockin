@@ -3,5 +3,6 @@ dist
 .cache
 public/ex
 public/icons
+public/ocr
 src/gen
 .DS_Store

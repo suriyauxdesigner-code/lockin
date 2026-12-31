@@ -11,12 +11,14 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.8",
+    "@gutenye/ocr-models": "1.4.2",
     "@hugeicons/core-free-icons": "^4.5.2",
     "@preact/signals": "^2.5.1",
     "@supabase/supabase-js": "^2.112.4",
     "@zxing/browser": "^0.1.5",
     "@zxing/library": "^0.21.3",
     "leaflet": "^1.9.4",
+    "onnxruntime-web": "1.31.1",
     "preact": "^10.27.2"
   },
   "devDependencies": {
