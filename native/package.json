@@ -1,0 +1,14 @@
+{
+  "name": "lockin-android",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11",
+    "playwright-core": "1.56.1",
+    "sharp": "0.34.5"
+  }
+}
