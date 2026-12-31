@@ -1,0 +1,25 @@
+name: Label test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/labels.yml']
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: |
+          mkdir -p t/img && cd t && cat > g.mjs <<'E'
+          import fs from 'fs'; const H = { headers: { 'User-Agent': 'LockinLabelTest/1.0 (github.com/suriyauxdesigner-code/lockin)' } }, seen = {}, wait = (t) => new Promise((r) => setTimeout(r, t));
+          for (const q of ['yoga bar', 'myfitness', 'maggi', 'britannia', 'parle', 'haldiram', 'amul', 'mtr', 'saffola oats', 'epigamia', 'too yumm', 'bingo', 'whole truth', 'ritebite', 'pintola', 'mother dairy', 'patanjali', 'paper boat', 'sunfeast', 'tata', 'bournvita', 'horlicks', 'muscleblaze', 'alpino', 'dabur', 'oats', 'muesli', 'peanut butter', 'biscuit', 'milk', 'chips']) {
+            try { const j = await (await fetch('https://search.openfoodfacts.org/search?q=' + encodeURIComponent(q) + '&page_size=60', H)).json(); let n = 0;
+              for (const h of j.hits || []) { const m = h.nutriments || {}, t = ['energy-kcal', 'proteins', 'carbohydrates', 'fat'].map((k) => m[k + '_100g']); if (n < 5 && /^890/.test(h.code) && h.image_nutrition_url && t.every((x) => x != null) && t[0] > 0 && !seen[h.code]) { n++; seen[h.code] = { n: h.product_name, u: h.image_nutrition_url, t }; } } } catch (e) { console.log(q, e.message); } await wait(700); }
+          for (const c in seen) { const r = await fetch(seen[c].u.replace('.400.jpg', '.full.jpg'), H); if (r.ok) fs.writeFileSync('img/' + c + '.jpg', Buffer.from(await r.arrayBuffer())); else console.log(c, r.status); await wait(400); }
+          fs.writeFileSync('set.json', JSON.stringify(seen, null, 1)); console.log(Object.keys(seen).length);
+          E
+          node g.mjs && ls img | wc -l && du -sh img
+          sudo apt-get install -y -q imagemagick >/dev/null 2>&1; for f in img/*.jpg; do convert "$f" -auto-orient -resize '2200x2200>' -quality 88 "$f" || true; done
+          git init -q -b label-test && git add -A && git -c user.name=lockin -c user.email=actions@github.com commit -qm "Label test"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" label-test
