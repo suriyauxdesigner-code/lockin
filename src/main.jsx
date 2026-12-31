@@ -12,6 +12,7 @@ import * as Today from './screens/today.jsx';
 import * as Food from './screens/food.jsx';
 import * as Train from './screens/train.jsx';
 import * as PlanS from './screens/plan.jsx';
+import * as RunS from './screens/run.jsx';
 import * as RoutineS from './screens/routine.jsx';
 import * as MuscleS from './screens/muscle.jsx';
 import * as Player from './screens/player.jsx';
@@ -20,7 +21,7 @@ import * as Friends from './screens/together.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...Player, ...Progress, ...Friends, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...Player, ...Progress, ...Friends, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 

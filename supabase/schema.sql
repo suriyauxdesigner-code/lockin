@@ -7,7 +7,7 @@ create table public.profiles (
 );
 create table public.records (
   user_id uuid not null default auth.uid() references auth.users on delete cascade,
-  kind text not null check (kind in ('me','workout','routine','food','water','weight','measure','dish','goal','photo')),
+  kind text not null check (kind in ('me','workout','routine','food','water','weight','measure','dish','goal','photo','run')),
   id text not null check (char_length(id) <= 80),
   date date,
   data jsonb not null default '{}' check (octet_length(data::text) < 100000),
