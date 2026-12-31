@@ -10,6 +10,7 @@ import { Icon, tap } from './ui.jsx';
 import * as Auth from './screens/auth.jsx';
 import * as SetupS from './screens/setup.jsx';
 import * as Today from './screens/today.jsx';
+import * as GlanceS from './screens/glance.jsx';
 import * as Food from './screens/food.jsx';
 import * as Train from './screens/train.jsx';
 import * as PlanS from './screens/plan.jsx';
@@ -25,7 +26,7 @@ import * as RemindS from './screens/remind.jsx';
 import * as Profile from './screens/profile.jsx';
 import { applyTheme } from './theme.js';
 
-register({ ...Auth, ...SetupS, ...Today, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...ColourS, ...RemindS, ...Profile });
+register({ ...Auth, ...SetupS, ...Today, ...GlanceS, ...Food, ...Train, ...PlanS, ...MuscleS, ...RoutineS, ...RunS, ...StepsS, ...Player, ...Progress, ...Friends, ...ColourS, ...RemindS, ...Profile });
 const TABS = [['today', 'Today', 'home', Today.TodayTab], ['train', 'Train', 'dumbbell', Train.TrainTab], ['food', 'Food', 'food', Food.FoodTab], ['progress', 'Progress', 'chart', Progress.ProgressTab], ['together', 'Together', 'people', Friends.TogetherTab]];
 let lastTab = 0;
 

@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useState } from 'preact/hooks';
 import { iso, shift, at, one, all } from '../store.js';
 import { sel, me, targets, totals, eaten, water, drink, weights, nextUp, isTrainDay, weekNo, trained, long, n0, n1, plan, MEALS, mealNow, live, mondayOf, workouts, begin, ago, wNum, wUnit } from '../logic.js';
@@ -9,6 +10,7 @@ import { keep } from '../store.js';
 import { dayTitle } from './train.jsx';
 import { RunCard, RunRow } from './run.jsx';
 import { StepsCard } from './steps.jsx';
+import { Glance, layout, Quick, ThisWeek, Tip } from './glance.jsx';
 import { moves, track } from '../run.js';
 import { startWorkout, StretchCard } from './routine.jsx';
 const ago2 = (s) => (s === shift(iso(), 1) ? 'tomorrow' : 'on ' + long(s).split(',')[0]);
@@ -19,21 +21,26 @@ export const DayTitle = ({ t }) => <div><small>{long(sel.value)}</small><h1>{sel
 const Macro = ({ n, v, g, k }) => <div><div class="fx sb" style="font-size:14px;line-height:18px;margin-bottom:6px;font-weight:500"><span class="dim">{n}</span><span>{n0(v)} / {g} g</span></div><Bar v={v / g} k={k} /></div>;
 
 export function TodayTab() {
-  const s = sel.value, isNow = s === iso(), t = targets(), v = totals(s), d = nextUp(), w = weights(), last = w[w.length - 1], done = workouts().find((x) => x.date === s), left = t.kcal - v.kcal, ml = water(s), meal = mealNow(), miss = isNow && !eaten(s).some((x) => x.data.meal === meal), train = isTrainDay(s) && !done, [inst, setInst] = useState(!installed() && !hidden('install'));
-  return <div class="pg"><header class="top main"><DayTitle t="Today" /><IB i="add" k="lime" label="Add to today" onClick={() => sheet('QuickAdd')} /><button class="av ink" aria-label="Profile" onClick={() => go('Profile')}>{initials(me().name)}</button></header>
-    <div class="scroll"><div class="stack"><Week />
-      {done ? <button class="card lime" onClick={() => go('Summary', { id: done.id })}><div class="fx top0"><div class="g col"><h2>{done.data.n} done</h2><p>{Math.max(1, Math.round(done.data.secs / 60))} min{done.data.vol ? ' · ' + n0(done.data.vol) + ' kg lifted' : ''}</p></div><Icon i="trophy" s={32} /></div>{done.data.bests.length > 0 && <span class="badge" style="background:var(--on);color:var(--no)">{done.data.bests.length} new best{done.data.bests.length > 1 ? 's' : ''}</span>}</button>
+  const s = sel.value, isNow = s === iso(), t = targets(), v = totals(s), d = nextUp(), w = weights(), last = w[w.length - 1], done = workouts().find((x) => x.date === s), left = t.kcal - v.kcal, ml = water(s), train = isTrainDay(s) && !done, [inst, setInst] = useState(!installed() && !hidden('install'));
+  const top = <header class="top main"><DayTitle t="Today" /><IB i="add" k="lime" label="Add to today" onClick={() => sheet('QuickAdd')} /><button class="av ink" aria-label="Profile" onClick={() => go('Profile')}>{initials(me().name)}</button></header>;
+  // Each card on its own, so people can hide and reorder them.
+  const { order, hide } = layout(), card = {
+      glance: () => <Glance s={s} />, quick: () => isNow && <Quick />, tip: () => isNow && <Tip />, week: () => isNow && <ThisWeek />,
+      workout: () => <>{done ? <button class="card lime" onClick={() => go('Summary', { id: done.id })}><div class="fx top0"><div class="g col"><h2>{done.data.n} done</h2><p>{Math.max(1, Math.round(done.data.secs / 60))} min{done.data.vol ? ' · ' + n0(done.data.vol) + ' kg lifted' : ''}</p></div><Icon i="trophy" s={32} /></div>{done.data.bests.length > 0 && <span class="badge" style="background:var(--on);color:var(--no)">{done.data.bests.length} new best{done.data.bests.length > 1 ? 's' : ''}</span>}</button>
         : isNow && d && (train || live.value) ? <div class="card hero" onClick={() => go(live.value ? 'Player' : 'Preview', { d })}><div class="fx top0"><div class="g col gap8"><Badge k="hero">Week {weekNo()} of {plan().t.weeks}</Badge><h2>{dayTitle(plan(), d)}</h2><small>{d.items.length} exercises · {d.items.reduce((a, x) => a + x.sets, 0)} sets · {d.mins} min</small></div><Muscle e={exercise(d.items[0].ex)} s={88} /></div><Btn k="lime" i="play" onClick={(e) => { e.stopPropagation(); startWorkout(d); }}>{live.value ? 'Continue workout' : 'Start workout'}</Btn></div>
         : isNow && d ? <div class="card lime"><div class="fx top0"><div class="g col"><h2>Rest day</h2><p>Your muscles grow between sessions. Next up is {d.n}, {ago2(d.on)}.</p></div><Icon i="moon" s={32} /></div><Btn z="m" onClick={() => go('Preview', { d })}>See the next workout</Btn></div>
         : <div class="card"><p class="dim">No workout logged on this day.</p></div>}
-      {done && <StretchCard w={done} />}
-      {isNow && <RunCard slim />}{moves().filter((x) => x.date === s).map((x) => <RunRow key={x.id} x={x} />)}
-      <StepsCard s={s} />
-      <button class="card" onClick={() => { tab.value = 'food'; }}><div class="fx sb"><h3>Food</h3><small>{n0(v.kcal)} of {n0(t.kcal)} kcal</small></div><div class="fx" style="gap:20px"><Ring s={120} w={10} v={v.kcal / t.kcal} k={v.kcal > t.kcal * 1.1 ? 'over' : ''}><b><Num v={Math.abs(left)} /></b><small>{left < 0 ? 'kcal over' : 'kcal left'}</small></Ring><div class="g col gap12"><Macro n="Protein" v={v.p} g={t.p} k="p" /><Macro n="Carbs" v={v.c} g={t.c} k="c" /><Macro n="Fat" v={v.f} g={t.f} k="f" /></div></div></button>
-      <div class="two"><div class="card" style="padding:16px;gap:12px;border-radius:20px" onClick={() => sheet('Water')}><div class="fx sb"><small>Water</small><span style="color:var(--wat)"><Icon i="water" s={20} /></span></div><div class="fx sb"><p class="stat" style="padding:0;background:none;white-space:nowrap"><b style="font-size:24px;letter-spacing:-.03em"><Num v={ml / 1000} dp={2} /></b><em>/ {n1(t.water / 1000)} L</em></p><IB i="add" k="lime" label="Add 250 millilitres" onClick={(e) => { e.stopPropagation(); drink(250); toast('250 ml added', 'Undo', () => drink(-250, s)); }} /></div></div>
-        <div class="card" style="padding:16px;gap:12px;border-radius:20px" onClick={() => go('BodyPage')}><div class="fx sb"><small>Weight</small><Icon i="scale" s={20} c="dim" /></div><div class="fx sb"><p class="stat" style="padding:0;background:none"><b style="font-size:26px;letter-spacing:-.03em">{last ? <Num v={wNum(last.data.kg)} dp={1} /> : '–'}</b><em> {wUnit()}</em></p><IB i="add" k="sunk" label="Log weight" onClick={(e) => { e.stopPropagation(); sheet('WeightSheet'); }} /></div></div></div>
-      {miss && <Row i={{ Breakfast: 'coffee', Lunch: 'rice', Snack: 'apple', Dinner: 'dish' }[meal]} t={meal} s="Not logged yet" onClick={() => go('AddFood', { meal })} />}
+      {done && <StretchCard w={done} />}</>,
+      cardio: () => moves().filter((x) => x.date === s).map((x) => <RunRow key={x.id} x={x} />),
+      steps: () => <StepsCard s={s} />,
+      food: () => <button class="card" onClick={() => { tab.value = 'food'; }}><div class="fx sb"><h3>Food</h3><small>{n0(v.kcal)} of {n0(t.kcal)} kcal</small></div><div class="fx" style="gap:20px"><Ring s={120} w={10} v={v.kcal / t.kcal} k={v.kcal > t.kcal * 1.1 ? 'over' : ''}><b><Num v={Math.abs(left)} /></b><small>{left < 0 ? 'kcal over' : 'kcal left'}</small></Ring><div class="g col gap12"><Macro n="Protein" v={v.p} g={t.p} k="p" /><Macro n="Carbs" v={v.c} g={t.c} k="c" /><Macro n="Fat" v={v.f} g={t.f} k="f" /></div></div></button>,
+      body: () => <div class="two"><div class="card" style="padding:16px;gap:12px;border-radius:20px" onClick={() => sheet('Water')}><div class="fx sb"><small>Water</small><span style="color:var(--wat)"><Icon i="water" s={20} /></span></div><div class="fx sb"><p class="stat" style="padding:0;background:none;white-space:nowrap"><b style="font-size:24px;letter-spacing:-.03em"><Num v={ml / 1000} dp={2} /></b><em>/ {n1(t.water / 1000)} L</em></p><IB i="add" k="lime" label="Add 250 millilitres" onClick={(e) => { e.stopPropagation(); drink(250); toast('250 ml added', 'Undo', () => drink(-250, s)); }} /></div></div>
+        <div class="card" style="padding:16px;gap:12px;border-radius:20px" onClick={() => go('BodyPage')}><div class="fx sb"><small>Weight</small><Icon i="scale" s={20} c="dim" /></div><div class="fx sb"><p class="stat" style="padding:0;background:none"><b style="font-size:26px;letter-spacing:-.03em">{last ? <Num v={wNum(last.data.kg)} dp={1} /> : '–'}</b><em> {wUnit()}</em></p><IB i="add" k="sunk" label="Log weight" onClick={(e) => { e.stopPropagation(); sheet('WeightSheet'); }} /></div></div></div>,
+  };
+  return <div class="pg">{top}
+    <div class="scroll"><div class="stack"><Week />{isNow && <RunCard slim />}{order.filter((k) => !hide.includes(k)).map((k) => <Fragment key={k}>{card[k]()}</Fragment>)}
       {inst && isNow && <div class="card" style="gap:12px;border-radius:20px"><div class="fx top0"><span class="tile lime"><Icon i="download" s={22} /></span><div class="g"><h3>Put Lockin on your home screen</h3><small>{prompt ? 'It opens full screen, like any other app.' : ios() ? 'In Safari, tap Share, then Add to Home Screen.' : 'In Chrome, open the menu and tap Add to Home screen.'}</small></div><IB i="close" k="ghost" label="Dismiss" onClick={() => { keep('lk-hide-install', 1); setInst(false); }} /></div>{prompt && <Btn z="m" onClick={async () => { prompt.prompt(); const c = await prompt.userChoice; if (c.outcome === 'accepted') setInst(false); }}>Install</Btn>}</div>}
+      <Btn k="ghost" z="m" i="edit" onClick={() => go('Arrange')}>Arrange this page</Btn>
     </div></div></div>;
 }
 export function QuickAdd() {
